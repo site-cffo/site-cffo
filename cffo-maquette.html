@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFFO — Coalition des familles francophones d'Ottawa (maquette)</title>
+<meta name="description" content="La Coalition des familles francophones d'Ottawa regroupe, informe et représente les familles de personnes avec une déficience intellectuelle ou un handicap de développement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vert:#2E7D3A; --vert-fonce:#1F5A29; --vert-marque:#4CAD49; --menthe:#E7F3E4;
+    --creme:#FBF7F0; --soleil:#F6B93B; --soleil-pale:#FDEFD0; --corail:#D9583B; --corail-pale:#FBE3DC;
+    --ciel:#DCEBF5; --encre:#1D2620; --gris:#55605A; --ligne:#E4DED3; --blanc:#fff;
+    --rayon:22px; --ombre:0 10px 30px -12px rgba(29,38,32,.18);
+    --base:18px;
+  }
+  html{font-size:var(--base);scroll-behavior:smooth}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;color:var(--encre);background:var(--creme);line-height:1.6}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+  h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+  h3{font-size:1.25rem}
+  .wrap{width:min(1180px,92%);margin-inline:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--vert)}
+  .eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:var(--soleil)}
+  :focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-999px;top:0;background:var(--encre);color:#fff;padding:.7rem 1rem;z-index:100}
+  .skip:focus{left:1rem;top:1rem}
+
+  /* Boutons */
+  .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;transition:transform .15s,background .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primaire{background:var(--vert);color:#fff;box-shadow:0 8px 18px -8px rgba(46,125,58,.7)}
+  .btn-primaire:hover{background:var(--vert-fonce)}
+  .btn-soleil{background:var(--soleil);color:var(--encre)}
+  .btn-contour{border-color:var(--encre);color:var(--encre);background:transparent}
+  .btn-contour:hover{background:var(--encre);color:#fff}
+  .btn svg{width:18px;height:18px;flex:none}
+  .logo{flex:none}
+
+  /* Barre d'accessibilité */
+  .barre{background:var(--encre);color:#fff;font-size:.82rem}
+  .barre .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.45rem 0;flex-wrap:wrap}
+  .barre .outils{display:flex;align-items:center;gap:.4rem}
+  .barre button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:.25rem .6rem;font:inherit;font-weight:700;cursor:pointer}
+  .barre button:hover,.barre button[aria-pressed="true"]{background:var(--soleil);color:var(--encre)}
+  .barre a{color:#fff;text-decoration:none;opacity:.9}
+  .barre .lang{display:flex;gap:.8rem;align-items:center}
+  .barre .lang strong{color:var(--soleil)}
+  .choix-langue{display:inline-flex;gap:.2rem}
+  .barre .choix-langue button{background:transparent;padding:.15rem .45rem}
+  .barre .choix-langue button[aria-pressed="true"]{background:var(--soleil);color:var(--encre)}
+
+  /* En-tête */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ligne)}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+  .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+  .logo-mark{width:64px;height:64px;object-fit:contain}
+  .logo-tuile{background:#fff;border-radius:16px;padding:8px;display:inline-block}
+  .entete-droite{display:flex;align-items:center;gap:.6rem}
+  .btn-don{background:var(--corail);color:#fff;box-shadow:0 8px 18px -8px rgba(217,88,59,.8)}
+  .btn-don:hover{background:#b8432a}
+  .btn-don svg{width:18px;height:18px}
+  .bande-don{background:var(--corail);color:#fff}
+  .bande-don .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:2.4rem 0;flex-wrap:wrap}
+  .bande-don h2{font-size:clamp(1.5rem,2.6vw,2rem)}
+  .bande-don p{opacity:.95;max-width:40rem;margin-top:.4rem}
+  .bande-don .btn{background:#fff;color:var(--corail)}
+  .logo-txt b{font-family:"Fraunces",serif;font-size:1.02rem;display:block;line-height:1.2;color:var(--vert-fonce)}
+  .logo-txt span{font-size:.72rem;color:var(--gris);line-height:1.2;display:block;max-width:190px}
+  nav.principal ul{display:flex;gap:.2rem;list-style:none;align-items:center}
+  nav.principal a{display:block;white-space:nowrap;padding:.55rem .65rem;border-radius:999px;text-decoration:none;font-weight:700;font-size:.92rem}
+  nav.principal a:hover{background:var(--menthe);color:var(--vert-fonce)}
+  nav.principal .btn{margin-left:.5rem;padding:.6rem 1.1rem;color:#fff}
+  nav.principal .btn:hover{background:var(--vert-fonce);color:#fff}
+  .burger{display:none;background:none;border:2px solid var(--encre);border-radius:12px;padding:.45rem .6rem;cursor:pointer;font:inherit;font-weight:700}
+
+  /* Héros */
+  .heros{position:relative;overflow:hidden;padding:4.5rem 0 3.5rem}
+  .heros .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .heros h1{font-size:clamp(2.4rem,5.2vw,4rem);margin:.8rem 0 1.2rem}
+  .heros h1 em{font-style:normal;color:var(--vert);position:relative;white-space:nowrap}
+  .heros h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.05em;height:.32em;background:var(--soleil);opacity:.55;z-index:-1;border-radius:6px}
+  .heros p.lead{font-size:1.18rem;color:var(--gris);max-width:34rem}
+  .heros .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+  .collage{position:relative;aspect-ratio:1/1;max-width:520px;margin-left:auto;width:100%}
+  .photo{position:absolute;border-radius:28px;overflow:hidden;box-shadow:var(--ombre);display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--gris);border:6px solid #fff}
+  .photo small{display:block;padding:.6rem;font-weight:700}
+  .p1{inset:0 22% 30% 0;place-items:start center;padding:16% 30% 0 0;background:linear-gradient(135deg,#cfe7c9,#a9d3a0)}
+  .p2{inset:38% 0 0 34%;background:linear-gradient(135deg,var(--soleil-pale),#f6d08a)}
+  .p3{width:34%;aspect-ratio:1;right:2%;top:4%;border-radius:50%;background:linear-gradient(135deg,var(--ciel),#b7d4ea)}
+  .photo svg{width:56px;height:56px;margin:0 auto;opacity:.65}
+  .badge{position:absolute;left:4%;bottom:6%;background:#fff;border-radius:18px;padding:.9rem 1.1rem;box-shadow:var(--ombre);display:flex;gap:.8rem;align-items:center;max-width:240px}
+  .badge .ic{width:44px;height:44px;border-radius:12px;background:var(--corail-pale);display:grid;place-items:center;flex:none}
+  .badge b{display:block;font-size:.95rem;line-height:1.2}
+  .badge span{font-size:.78rem;color:var(--gris)}
+  .forme{position:absolute;z-index:-1;border-radius:50%;filter:blur(2px)}
+  .f1{width:420px;height:420px;background:var(--menthe);right:-120px;top:-80px}
+  .f2{width:180px;height:180px;background:var(--soleil-pale);left:-60px;bottom:-40px}
+
+  /* Chiffres */
+  .chiffres{background:var(--vert-fonce);color:#fff;border-radius:var(--rayon);padding:1.6rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-1rem;position:relative}
+  .chiffres div{padding:.4rem 1rem;border-left:2px solid rgba(255,255,255,.18)}
+  .chiffres div:first-child{border-left:0}
+  .chiffres b{font-family:"Fraunces",serif;font-size:2rem;color:var(--soleil);display:block;line-height:1.1}
+  .chiffres span{font-size:.9rem;opacity:.9}
+
+  section{padding:5.5rem 0}
+  .entete-section{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2.6rem;flex-wrap:wrap}
+  .entete-section p{color:var(--gris);max-width:36rem;margin-top:.7rem}
+
+  /* Mission */
+  .piliers{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .pilier{background:#fff;border-radius:var(--rayon);padding:1.8rem 1.5rem;border:1px solid var(--ligne);transition:transform .2s,box-shadow .2s}
+  .pilier:hover{transform:translateY(-4px);box-shadow:var(--ombre)}
+  .pilier .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:1.2rem}
+  .pilier .ic svg{width:30px;height:30px}
+  .pilier p{color:var(--gris);font-size:.95rem;margin-top:.5rem}
+  .vert-bg{background:var(--menthe)} .soleil-bg{background:var(--soleil-pale)} .corail-bg{background:var(--corail-pale)} .ciel-bg{background:var(--ciel)}
+
+  /* Activités */
+  .activites{background:#fff}
+  .cartes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  @media (max-width:1180px){.cartes{grid-template-columns:1fr 1fr}}
+  .carte{border-radius:var(--rayon);overflow:hidden;background:var(--creme);border:1px solid var(--ligne);display:flex;flex-direction:column}
+  .carte .visuel{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+  .carte .visuel svg{width:80px;height:80px;opacity:.75}
+  .carte .tag{position:absolute;top:1rem;left:1rem;background:#fff;border-radius:999px;padding:.3rem .8rem;font-size:.78rem;font-weight:700}
+  .carte .corps{padding:1.4rem 1.5rem 1.6rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+  .carte .meta{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem;color:var(--gris)}
+  .carte .meta span{display:flex;align-items:center;gap:.35rem}
+  .carte .meta svg{width:16px;height:16px}
+  .carte .corps p{color:var(--gris);font-size:.95rem}
+  .carte .lien{margin-top:auto;font-weight:700;color:var(--vert);text-decoration:none;display:inline-flex;gap:.4rem;align-items:center}
+  .carte .lien:hover{text-decoration:underline}
+
+  /* Logement */
+  .logement .bloc{background:var(--vert);color:#fff;border-radius:32px;padding:3.5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;position:relative;overflow:hidden}
+  .logement .bloc::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07);right:-100px;bottom:-140px}
+  .logement .eyebrow{color:var(--soleil)}
+  .logement h2{margin:.8rem 0 1rem}
+  .logement p{opacity:.92;font-size:1.05rem}
+  .logement .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+  .logement .btn-contour{border-color:#fff;color:#fff}
+  .logement .btn-contour:hover{background:#fff;color:var(--vert-fonce)}
+  .ressources{display:flex;flex-direction:column;gap:.8rem;position:relative;z-index:1}
+  .ressource{display:flex;gap:1rem;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:1rem 1.2rem;border-radius:18px;text-decoration:none;transition:background .2s}
+  .ressource:hover{background:rgba(255,255,255,.18)}
+  .ressource .ic{width:46px;height:46px;border-radius:14px;background:var(--soleil);color:var(--encre);display:grid;place-items:center;flex:none}
+  .ressource .ic svg{width:22px;height:22px}
+  .ressource b{display:block}
+  .ressource span{font-size:.85rem;opacity:.85}
+  .ressource .fl{margin-left:auto;opacity:.7}
+
+  /* Nouvelles */
+  .nouvelles-grille{display:grid;grid-template-columns:1.2fr 1fr;gap:1.4rem}
+  .vedette{background:var(--soleil-pale);border-radius:var(--rayon);padding:2.2rem;display:flex;flex-direction:column;gap:1rem}
+  .vedette .date{font-weight:700;color:var(--corail);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+  .vedette h3{font-size:1.7rem}
+  .vedette p{color:var(--gris)}
+  .liste-nouvelles{display:flex;flex-direction:column;background:#fff;border-radius:var(--rayon);border:1px solid var(--ligne);overflow:hidden}
+  .liste-nouvelles a{display:flex;align-items:center;gap:1rem;padding:1.15rem 1.4rem;text-decoration:none;border-bottom:1px solid var(--ligne)}
+  .liste-nouvelles a:last-child{border-bottom:0}
+  .liste-nouvelles a:hover{background:var(--creme)}
+  .liste-nouvelles .pastille{font-size:.72rem;font-weight:700;background:var(--menthe);color:var(--vert-fonce);border-radius:8px;padding:.25rem .55rem;flex:none;min-width:84px;text-align:center}
+  .liste-nouvelles b{font-weight:700;flex:1}
+  .liste-nouvelles .fl{color:var(--gris)}
+
+  /* Adhésion */
+  .adhesion{background:#fff}
+  .adhesion-grille{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+  .prix{background:var(--creme);border:2px solid var(--vert);border-radius:28px;padding:2.2rem;position:relative}
+  .prix .ruban{position:absolute;top:-14px;left:2rem;background:var(--soleil);font-weight:700;font-size:.8rem;padding:.3rem .9rem;border-radius:999px}
+  .prix .montant{font-family:"Fraunces",serif;font-size:4rem;line-height:1;color:var(--vert-fonce)}
+  .prix .montant small{font-size:1.1rem;font-family:"Atkinson Hyperlegible";color:var(--gris)}
+  .prix ul{list-style:none;margin:1.4rem 0;display:flex;flex-direction:column;gap:.65rem}
+  .prix li{display:flex;gap:.6rem;align-items:flex-start}
+  .prix li svg{width:22px;height:22px;flex:none;color:var(--vert);margin-top:2px}
+  .prix .btn{width:100%;justify-content:center}
+  .etapes{display:flex;flex-direction:column;gap:1rem;margin-top:1.6rem}
+  .etape{display:flex;gap:1.1rem;align-items:flex-start;padding:1.2rem;border-radius:18px;border:1px solid var(--ligne)}
+  .etape .num{width:42px;height:42px;border-radius:50%;background:var(--vert);color:#fff;font-weight:700;display:grid;place-items:center;flex:none;font-family:"Fraunces",serif;font-size:1.2rem}
+  .etape p{color:var(--gris);font-size:.95rem}
+  .soutenir{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}
+  .soutenir div{border-radius:18px;padding:1.3rem}
+  .soutenir p{font-size:.9rem;color:var(--gris);margin:.3rem 0 .8rem}
+  .soutenir a{font-weight:700;color:var(--vert-fonce)}
+
+  /* Contact / pied */
+  footer{background:var(--encre);color:#e9ece9;padding:4.5rem 0 4.5rem}
+  .pied-grille{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:2.5rem}
+  footer h3{font-size:1rem;font-family:"Atkinson Hyperlegible";text-transform:uppercase;letter-spacing:.1em;color:var(--soleil);margin-bottom:1rem}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+  footer a{text-decoration:none;opacity:.88}
+  footer a:hover{opacity:1;text-decoration:underline}
+  .devise{font-family:"Fraunces",serif;font-size:1.8rem;color:#fff;margin:.8rem 0}
+  .suivez{font-weight:700;color:var(--soleil);margin-top:1.2rem;font-size:.9rem}
+  .sociaux{display:flex;gap:.6rem;margin-top:.5rem}
+  .sociaux a{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;opacity:1}
+  .sociaux a:hover{background:var(--soleil);color:var(--encre)}
+  .sociaux svg{width:20px;height:20px}
+  .no-bienf{opacity:1!important;text-decoration:underline!important;text-underline-offset:3px}
+  .pied-bas{border-top:1px solid rgba(255,255,255,.12);margin-top:3rem;padding-top:1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;opacity:.75}
+
+  .bandeau-maquette{position:fixed;bottom:1rem;left:1rem;background:var(--corail);color:#fff;font-weight:700;font-size:.8rem;padding:.5rem .9rem;border-radius:999px;box-shadow:var(--ombre);z-index:60}
+
+
+  /* Fenêtres (dialogues) */
+  dialog.fenetre{margin:auto;overflow:auto;border:0;border-radius:26px;padding:0;width:min(560px,94vw);max-height:92vh;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);color:var(--encre);background:var(--creme)}
+  dialog.fenetre::backdrop{background:rgba(29,38,32,.55);backdrop-filter:blur(3px)}
+  .fen-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.6rem 1.8rem .4rem}
+  .fen-tete h2{font-size:1.6rem}
+  .fen-tete p{color:var(--gris);font-size:.95rem;margin-top:.3rem}
+  .fermer{background:#fff;border:1px solid var(--ligne);width:40px;height:40px;border-radius:50%;font-size:1.3rem;cursor:pointer;flex:none;line-height:1}
+  .fermer:hover{background:var(--encre);color:#fff}
+  .fen-corps{padding:1rem 1.8rem 1.8rem}
+  .champ input,.champ select,.champ textarea{min-width:0;width:100%}
+  .champ{min-width:0;display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+  .champ label{font-weight:700;font-size:.92rem}
+  .champ label small{font-weight:400;color:var(--gris)}
+  .champ input,.champ select,.champ textarea{font:inherit;font-size:1rem;padding:.75rem .9rem;border:2px solid var(--ligne);border-radius:14px;background:#fff;color:var(--encre)}
+  .champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--vert);box-shadow:0 0 0 4px var(--menthe)}
+  .champ textarea{min-height:130px;resize:vertical}
+  .champ .erreur{color:var(--corail);font-size:.85rem;display:none}
+  .champ.invalide input,.champ.invalide textarea{border-color:var(--corail)}
+  .champ.invalide .erreur{display:block}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+  .fen-corps .btn{width:100%;justify-content:center}
+  .succes{text-align:center;padding:1rem 0}
+  .succes .rond{width:72px;height:72px;border-radius:50%;background:var(--menthe);display:grid;place-items:center;margin:0 auto 1rem;color:var(--vert)}
+  .succes .rond svg{width:36px;height:36px}
+  .succes p{color:var(--gris);margin:.5rem 0 1.4rem}
+  .note-demo{font-size:.78rem;color:var(--gris);text-align:center;margin-top:.8rem}
+  .choix-don{display:flex;flex-direction:column;gap:1rem}
+  .option-don{background:#fff;border:2px solid var(--ligne);border-radius:20px;padding:1.3rem 1.4rem}
+  .option-don h3{display:flex;align-items:center;gap:.7rem;font-size:1.2rem}
+  .option-don h3 .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none}
+  .option-don h3 .ic svg{width:22px;height:22px}
+  .option-don ol{margin:.9rem 0 0 1.2rem;color:var(--gris);font-size:.95rem;display:flex;flex-direction:column;gap:.35rem}
+  .option-don ul{list-style:none;margin:.8rem 0 1rem;color:var(--gris);font-size:.95rem;display:flex;flex-direction:column;gap:.3rem}
+  .copie{display:flex;gap:.5rem;align-items:center;background:var(--menthe);border-radius:12px;padding:.5rem .5rem .5rem .9rem;margin-top:.9rem}
+  .copie code{font-family:inherit;font-weight:700;flex:1;color:var(--vert-fonce);overflow-wrap:anywhere}
+  .copie button{background:var(--vert);color:#fff;border:0;border-radius:10px;padding:.5rem .8rem;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+  .copie button.ok{background:var(--encre)}
+  .ou{text-align:center;font-weight:700;color:var(--gris);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+  @media (max-width:620px){.deux{grid-template-columns:1fr}.fen-tete,.fen-corps{padding-left:1.2rem;padding-right:1.2rem}}
+
+
+  /* Infolettres */
+  .cartes-info{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .carte-info{background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;position:relative}
+  .carte-info.recente{background:var(--soleil-pale);border-color:transparent}
+  .carte-info .mois{display:flex;align-items:baseline;gap:.5rem}
+  .carte-info .mois b{font-family:"Fraunces",serif;font-size:1.6rem;color:var(--vert-fonce)}
+  .carte-info .mois span{color:var(--gris);font-weight:700}
+  .carte-info .nouveau{position:absolute;top:1.2rem;right:1.2rem;background:var(--corail);color:#fff;font-size:.72rem;font-weight:700;padding:.25rem .6rem;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+  .carte-info p{color:var(--gris);font-size:.95rem}
+  .carte-info .lien{margin-top:auto;font-weight:700;color:var(--vert);text-decoration:none;display:inline-flex;gap:.45rem;align-items:center}
+  .carte-info .lien svg{width:18px;height:18px}
+  .carte-info .lien:hover{text-decoration:underline}
+  .archives{margin-top:2rem;background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:1.6rem}
+  .archives-tete p{color:var(--gris);font-size:.95rem;margin:.2rem 0 1rem}
+  .annee{border-top:1px solid var(--ligne)}
+  .annee summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:1rem .2rem;font-weight:700;font-size:1.1rem}
+  .annee summary::-webkit-details-marker{display:none}
+  .annee summary::after{content:"+";font-size:1.4rem;color:var(--vert);margin-left:1rem}
+  .annee[open] summary::after{content:"−"}
+  .annee summary small{margin-left:auto;color:var(--gris);font-weight:400;font-size:.85rem}
+  .puces{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 .2rem 1.2rem}
+  .puces a{background:var(--menthe);color:var(--vert-fonce);text-decoration:none;font-weight:700;font-size:.88rem;padding:.45rem .85rem;border-radius:999px}
+  .puces a:hover{background:var(--vert);color:#fff}
+  .rapports{border-top:1px solid var(--ligne);padding-top:1rem;color:var(--gris);font-size:.92rem}
+  .rapports a{color:var(--vert-fonce);font-weight:700}
+  @media (max-width:980px){.cartes-info{grid-template-columns:1fr}}
+
+  /* Galerie */
+  .galerie-grille{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,minmax(150px,auto));gap:1rem}
+  .video-vedette{grid-row:span 2;border-radius:var(--rayon);background:linear-gradient(160deg,#2E7D3A,#1F5A29);color:#fff;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end;gap:1rem;padding:1.6rem;min-height:300px;position:relative}
+  .video-vedette .jouer{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:var(--soleil);color:var(--encre);display:grid;place-items:center;transition:transform .2s}
+  .video-vedette:hover .jouer{transform:scale(1.08)}
+  .video-vedette .jouer svg{width:34px;height:34px;margin-left:4px}
+  .video-txt b{display:block;font-family:"Fraunces",serif;font-size:1.4rem}
+  .video-txt span{opacity:.9;font-size:.95rem}
+  .vignette{border-radius:var(--rayon);display:flex;align-items:flex-end;padding:.9rem;border:6px solid #fff;box-shadow:var(--ombre)}
+  .vignette small{font-weight:700;font-size:.8rem;color:var(--encre);background:rgba(255,255,255,.8);padding:.2rem .6rem;border-radius:999px}
+  .galerie-liens{margin-top:1.2rem;color:var(--gris)}
+  .galerie-liens a{font-weight:700;color:var(--vert-fonce)}
+  @media (max-width:620px){.galerie-grille{grid-template-columns:1fr 1fr}.video-vedette{grid-column:1/-1;grid-row:auto;min-height:260px}.video-vedette .jouer{inset:1.6rem 0 auto 0;width:64px;height:64px}.vignette{min-height:120px}}
+
+  /* Calendrier */
+  .cal-liste{display:flex;flex-direction:column;gap:.8rem}
+  .cal-mois{font-weight:700;color:var(--vert);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;margin-top:.6rem}
+  .cal-item{display:flex;gap:1rem;align-items:center;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:.9rem 1rem}
+  .cal-date{flex:none;width:58px;text-align:center;border-radius:14px;background:var(--menthe);padding:.4rem 0;line-height:1.1}
+  .cal-date b{display:block;font-family:"Fraunces",serif;font-size:1.4rem;color:var(--vert-fonce)}
+  .cal-date span{font-size:.72rem;font-weight:700;text-transform:uppercase;color:var(--gris)}
+  .cal-info{flex:1;min-width:0}
+  .cal-info b{display:block}
+  .cal-info span{font-size:.85rem;color:var(--gris)}
+  .cal-item .btn{padding:.5rem .9rem;font-size:.85rem;width:auto}
+  @media (max-width:620px){.cal-item{flex-wrap:wrap}.cal-item .btn{width:100%;justify-content:center}}
+
+  /* Formulaires d'inscription / paiement */
+  .champ-groupe{border:0;margin-bottom:1rem}
+  .champ-groupe legend{font-weight:700;font-size:.92rem;margin-bottom:.4rem}
+  .radios{display:flex;flex-wrap:wrap;gap:.5rem}
+  .radios label{display:flex;align-items:center;gap:.45rem;background:#fff;border:2px solid var(--ligne);border-radius:14px;padding:.55rem .9rem;cursor:pointer;font-weight:700;font-size:.92rem}
+  .radios input{accent-color:var(--vert);width:18px;height:18px}
+  .radios label:has(input:checked){border-color:var(--vert);background:var(--menthe)}
+  .montant-total{display:flex;justify-content:space-between;align-items:center;background:var(--soleil-pale);border-radius:14px;padding:.8rem 1rem;margin-bottom:1rem;font-weight:700}
+  .montant-total b{font-family:"Fraunces",serif;font-size:1.5rem;color:var(--vert-fonce)}
+  .paiement-etapes{text-align:left;background:#fff;border:2px solid var(--ligne);border-radius:18px;padding:1.1rem 1.2rem;margin:1rem 0}
+  .paiement-etapes ol{margin:.6rem 0 0 1.2rem;color:var(--gris);font-size:.95rem;display:flex;flex-direction:column;gap:.35rem}
+  .code-ref{display:inline-block;font-family:"Fraunces",serif;font-size:1.3rem;background:var(--menthe);color:var(--vert-fonce);border-radius:10px;padding:.15rem .7rem;letter-spacing:.04em}
+
+  /* Espace gestion (démo) */
+  dialog.large{width:min(980px,96vw)}
+  .gestion-filtres{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+  .gestion-filtres button{font:inherit;font-weight:700;font-size:.88rem;border:2px solid var(--ligne);background:#fff;border-radius:999px;padding:.4rem .9rem;cursor:pointer}
+  .gestion-filtres button[aria-pressed="true"]{background:var(--vert);border-color:var(--vert);color:#fff}
+  .tableau-wrap{overflow-x:auto;background:#fff;border:1px solid var(--ligne);border-radius:18px}
+  table.gestion{width:100%;border-collapse:collapse;font-size:.9rem}
+  table.gestion th,table.gestion td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--ligne);vertical-align:middle}
+  table.gestion th{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);background:var(--creme)}
+  table.gestion tr:last-child td{border-bottom:0}
+  .statut{display:inline-block;font-weight:700;font-size:.78rem;border-radius:999px;padding:.2rem .65rem;white-space:nowrap}
+  .statut.attente{background:var(--soleil-pale);color:#7a4f00}
+  .statut.paye{background:var(--menthe);color:var(--vert-fonce)}
+  table.gestion .btn{padding:.4rem .8rem;font-size:.8rem;width:auto}
+  .gestion-resume{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+  .gestion-resume div{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:.7rem 1rem;flex:1;min-width:0}
+  .gestion-resume b{display:block;font-family:"Fraunces",serif;font-size:1.5rem;color:var(--vert-fonce)}
+  .gestion-resume span{font-size:.82rem;color:var(--gris)}
+  @media (max-width:720px){
+    table.gestion thead{display:none}
+    table.gestion tr{display:block;border-bottom:1px solid var(--ligne);padding:.6rem 0}
+    table.gestion td{display:flex;justify-content:space-between;gap:1rem;border:0;padding:.3rem .9rem}
+    table.gestion td::before{content:attr(data-col);font-weight:700;color:var(--gris);font-size:.78rem}
+  }
+
+  /* Reçu */
+  .recu{background:#fff;border:1px solid var(--ligne);border-radius:12px;padding:1.6rem;font-size:.92rem}
+  .recu-tete{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;border-bottom:2px solid var(--vert);padding-bottom:1rem;margin-bottom:1rem}
+  .recu-tete img{width:64px;height:64px}
+  .recu-tete h3{font-size:1.3rem}
+  .recu-tete p{color:var(--gris);font-size:.8rem}
+  .recu dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem}
+  .recu dt{color:var(--gris)}
+  .recu dd{font-weight:700}
+  .recu .note{margin-top:1rem;font-size:.78rem;color:var(--gris);border-top:1px solid var(--ligne);padding-top:.8rem}
+  .boutons-ligne{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+  .fen-corps .boutons-ligne .btn{width:auto;flex:1}
+  @media print{
+    body.impression-recu > *:not(#fen-recu){display:none!important}
+    body.impression-recu #fen-recu{position:static;box-shadow:none;width:100%;max-height:none;background:#fff}
+    body.impression-recu #fen-recu .fen-tete,body.impression-recu #fen-recu .boutons-ligne,body.impression-recu #fen-recu .note-demo{display:none}
+  }
+
+  /* Contraste élevé */
+  body.contraste{--creme:#fff;--menthe:#fff;--soleil-pale:#fff;--corail-pale:#fff;--ciel:#fff;--gris:#000;--ligne:#000;--vert:#145a1f;--vert-fonce:#0b3d14}
+  body.contraste .pilier,body.contraste .carte,body.contraste .vedette{border:2px solid #000}
+
+  /* Réactif */
+  @media (max-width:1400px){.logo-txt{display:none} nav.principal a{padding:.5rem .55rem}}
+  @media (max-width:1180px){nav.principal a{font-size:.85rem;padding:.5rem .45rem}}
+  @media (max-width:980px){
+    .heros .wrap,.logement .bloc,.adhesion-grille,.nouvelles-grille{grid-template-columns:1fr}
+    .collage{max-width:440px;margin:0 auto}
+    .piliers{grid-template-columns:repeat(2,1fr)}
+    .cartes{grid-template-columns:1fr 1fr}
+    .chiffres{grid-template-columns:repeat(2,1fr)}
+    .chiffres div:nth-child(3){border-left:0}
+    .pied-grille{grid-template-columns:1fr 1fr}
+    .burger{display:block}
+    nav.principal{position:absolute;top:100%;left:0;right:0;background:var(--creme);border-bottom:1px solid var(--ligne);display:none;padding:1rem 4%}
+    nav.principal.ouvert{display:block}
+    nav.principal ul{flex-direction:column;align-items:stretch}
+    nav.principal .btn{margin:.5rem 0 0;justify-content:center}
+    .logement .bloc{padding:2.2rem}
+  }
+  @media (max-width:620px){
+    :root{--base:17px}
+    .piliers,.cartes,.soutenir,.pied-grille{grid-template-columns:1fr}
+    .chiffres{grid-template-columns:1fr 1fr;padding:1.2rem}
+    .chiffres div{padding:.4rem .6rem}
+    section{padding:4rem 0}
+    .logo-txt span{display:none}
+    .entete-droite .btn-don{padding:.6rem .9rem}
+    .logo-mark{width:54px;height:54px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<!-- Barre d'outils d'accessibilité -->
+<div class="barre">
+  <div class="wrap">
+    <div class="outils" role="group" aria-label="Taille du texte et contraste">
+      <span>Texte :</span>
+      <button type="button" data-taille="-1" aria-label="Réduire le texte">A−</button>
+      <button type="button" data-taille="1" aria-label="Agrandir le texte">A+</button>
+      <button type="button" id="contraste" aria-pressed="false">Contraste élevé</button>
+    </div>
+    <div class="lang">
+      <a href="https://www.facebook.com/Coalition-des-familles-francophones-dOttawa-CFFO-2184183791806028/" target="_blank" rel="noopener" aria-label="Facebook" style="display:inline-flex"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8z"/></svg></a>
+      <span aria-hidden="true">·</span>
+      <a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener"><strong>♥ Donner</strong></a>
+      <span aria-hidden="true">·</span>
+      <a data-ouvre-contact href="mailto:info@cffo-ottawa.org">info@cffo-ottawa.org</a>
+      <span aria-hidden="true">·</span>
+      <span class="choix-langue" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></span>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="CFFO, accueil">
+      <img class="logo-mark" src="data:image/webp;base64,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" alt="Logo CFFO" width="64" height="64">
+      <span class="logo-txt"><b>Coalition des familles</b><b>francophones d'Ottawa</b></span>
+    </a>
+    <nav class="principal" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#mission">Qui sommes-nous</a></li>
+        <li><a href="#activites">Activités</a></li>
+        <li><a href="#logement">Projet logement</a></li>
+        <li><a href="#nouvelles">Infolettres</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a data-ouvre-contact href="#contact">Contact</a></li>
+        <li><a href="#adhesion">Devenir membre</a></li>
+      </ul>
+    </nav>
+    <div class="entete-droite">
+      <a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" class="btn btn-don" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 20.8 5 23 8.3 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>Faire un don</a>
+      <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- HÉROS -->
+<section class="heros" aria-labelledby="titre-heros">
+  <div class="forme f1"></div><div class="forme f2"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Depuis 2007 à Ottawa</span>
+      <h1 id="titre-heros">L'union fait <em>la force.</em></h1>
+      <p class="lead">Nous regroupons, informons et représentons les familles francophones d'Ottawa de personnes avec une déficience intellectuelle ou un handicap de développement.</p>
+      <div class="actions">
+        <a href="#adhesion" class="btn btn-primaire">Rejoindre la Coalition
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#activites" class="btn btn-contour">Voir les activités</a>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="photo p1"><div><svg viewBox="0 0 24 24" fill="none" stroke="#1F5A29" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><small>Photo : une activité de groupe</small></div></div>
+      <div class="photo p2"><div><svg viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><small>Photo : danse au MIFO</small></div></div>
+      <div class="photo p3"><div><svg viewBox="0 0 24 24" fill="none" stroke="#2b5a7a" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><small>Portrait</small></div></div>
+      <div class="badge">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="#D9583B"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 20.8 5 23 8.3 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg></div>
+        <div><b>Organisme de bienfaisance</b><span>Enregistré depuis 2013</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="display:block;margin-top:3rem">
+    <div class="chiffres">
+      <div><b>2007</b><span>Année de fondation</span></div>
+      <div><b>30 $</b><span>Adhésion annuelle, personne ou famille</span></div>
+      <div><b>FR · EN</b><span>Ressources dans les deux langues</span></div>
+      <div><b>Orléans</b><span>Activités dans l'est d'Ottawa</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" aria-labelledby="titre-mission">
+  <div class="wrap">
+    <div class="entete-section">
+      <div>
+        <span class="eyebrow">Qui sommes-nous</span>
+        <h2 id="titre-mission">Une voix francophone pour l'inclusion</h2>
+        <p>Fondée en 2007 par des familles, la CFFO est devenue un organisme de bienfaisance enregistré en 2013.</p>
+      </div>
+      <a href="#" class="btn btn-contour">Notre histoire</a>
+    </div>
+    <div class="piliers">
+      <article class="pilier">
+        <div class="ic vert-bg"><svg viewBox="0 0 24 24" fill="none" stroke="#1F5A29" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M15 15c3 0 5 1.5 6 4.5"/></svg></div>
+        <h3>Regrouper</h3>
+        <p>Créer des liens entre les familles grâce à des activités sociales et sportives.</p>
+      </article>
+      <article class="pilier">
+        <div class="ic soleil-bg"><svg viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Informer</h3>
+        <p>Partager l'information utile : infolettres, guides, ressources et liens.</p>
+      </article>
+      <article class="pilier">
+        <div class="ic corail-bg"><svg viewBox="0 0 24 24" fill="none" stroke="#A33B22" stroke-width="2" stroke-linecap="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></div>
+        <h3>Représenter</h3>
+        <p>Porter la voix des familles francophones, à Ottawa et en Ontario.</p>
+      </article>
+      <article class="pilier">
+        <div class="ic ciel-bg"><svg viewBox="0 0 24 24" fill="none" stroke="#2b5a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
+        <h3>Ouvrir des portes</h3>
+        <p>Logement, emploi et études postsecondaires : des projets concrets pour l'autonomie.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITÉS -->
+<section id="activites" class="activites" aria-labelledby="titre-activites">
+  <div class="wrap">
+    <div class="entete-section">
+      <div>
+        <span class="eyebrow">Nos activités</span>
+        <h2 id="titre-activites">On bouge, on cuisine, on sort, on se rassemble</h2>
+        <p>Des activités pour les personnes et leurs familles, dans un cadre accueillant et en français.</p>
+      </div>
+      <a href="#calendrier" data-ouvre-calendrier class="btn btn-contour">Tout le calendrier</a>
+    </div>
+    <div class="cartes">
+      <article class="carte">
+        <div class="visuel" style="background:var(--soleil-pale)">
+          <span class="tag">12 ans et plus</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8a5a00" stroke-width="1.6" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+        </div>
+        <div class="corps">
+          <div class="meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>MIFO, Orléans</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Chaque samedi</span>
+          </div>
+          <h3>Danse Karumba</h3>
+          <p>Des séances de danse énergiques avec Karim Karumba et Caro. Aucune expérience nécessaire!</p>
+          <a href="#inscription" class="lien" data-ouvre-inscription="danse">S'inscrire →</a>
+        </div>
+      </article>
+      <article class="carte">
+        <div class="visuel" style="background:var(--menthe)">
+          <span class="tag">12 à 21 ans</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1F5A29" stroke-width="1.6" stroke-linecap="round"><path d="M6 13.9A4 4 0 0 1 7 6a5 5 0 0 1 10 0 4 4 0 0 1 1 7.9V20H6z"/><path d="M6 17h12"/></svg>
+        </div>
+        <div class="corps">
+          <div class="meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Lieu à préciser</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Date à préciser</span>
+          </div>
+          <h3>Cours de cuisine avec Karly</h3>
+          <p>Apprendre à préparer des repas simples et savoureux, un pas de plus vers l'autonomie.</p>
+          <a href="#inscription" class="lien" data-ouvre-inscription="cuisine">S'inscrire →</a>
+        </div>
+      </article>
+      <article class="carte">
+        <div class="visuel" style="background:var(--ciel)">
+          <span class="tag">21 ans et plus</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2b5a7a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="m5 20 5-9 3 5 2-3 4 7"/><circle cx="17" cy="6" r="2"/></svg>
+        </div>
+        <div class="corps">
+          <div class="meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Région d'Ottawa</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>1 à 2 dimanches par mois</span>
+          </div>
+          <h3>Les sorties du dimanche</h3>
+          <p>Des sorties en groupe pour découvrir la ville, se divertir et se faire des amis.</p>
+          <a href="#inscription" class="lien" data-ouvre-inscription="sorties">S'inscrire →</a>
+        </div>
+      </article>
+      <article class="carte">
+        <div class="visuel" style="background:var(--corail-pale)">
+          <span class="tag">Pour tous</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#A33B22" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><circle cx="12" cy="11" r="2.5"/><path d="M3 20c.6-3 2.6-4.5 5-4.5M21 20c-.6-3-2.6-4.5-5-4.5M7 21c.7-3 2.6-4.5 5-4.5s4.3 1.5 5 4.5"/></svg>
+        </div>
+        <div class="corps">
+          <div class="meta">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Région d'Ottawa</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Quelques fois par année</span>
+          </div>
+          <h3>Les rassemblements</h3>
+          <p>Rassemblement du temps des fêtes, journée de ressourcement et marche automnale : des moments pour se retrouver en famille.</p>
+          <a href="#calendrier" class="lien" data-ouvre-calendrier>Voir les dates →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROJET LOGEMENT -->
+<section id="logement" class="logement" aria-labelledby="titre-logement">
+  <div class="wrap">
+    <div class="bloc">
+      <div>
+        <span class="eyebrow">Projet phare</span>
+        <h2 id="titre-logement">Passage vers mon propre toit!</h2>
+        <p>Quitter le foyer familial est une grande étape. Notre projet logement documente les défis de la transition vers un logement autonome et propose un guide concret pour accompagner les familles.</p>
+        <div class="actions">
+          <a href="#" class="btn btn-soleil">Lire le guide d'accompagnement</a>
+        </div>
+      </div>
+      <div class="ressources">
+        <a href="#" class="ressource">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <span><b>Rapport du projet</b><span>Français · PDF</span></span><span class="fl">→</span>
+        </a>
+        <a href="#" class="ressource" lang="en">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <span><b>Project report</b><span>English · PDF</span></span><span class="fl">→</span>
+        </a>
+        <a href="https://www.youtube.com/@logementcffottawa3049" target="_blank" rel="noopener" class="ressource">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 8.5v7l6-3.5z"/><rect x="2" y="4" width="20" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+          <span><b>Chaîne YouTube du projet</b><span>Témoignages et événements passés</span></span><span class="fl">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" aria-labelledby="titre-galerie" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="entete-section">
+      <div>
+        <span class="eyebrow">Galerie</span>
+        <h2 id="titre-galerie">Photos et vidéos</h2>
+        <p>Quelques souvenirs de nos activités, et les reportages sur nos projets.</p>
+      </div>
+    </div>
+    <div class="galerie-grille">
+      <a href="#" class="video-vedette">
+        <span class="jouer" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="video-txt"><b>Reportage TFO</b><span>Passage vers mon propre toit! — le projet logement de la CFFO</span></span>
+      </a>
+      <div class="vignette" style="background:linear-gradient(135deg,#cfe7c9,#a9d3a0)"><small>Photo : danse au MIFO</small></div>
+      <div class="vignette" style="background:linear-gradient(135deg,var(--soleil-pale),#f6d08a)"><small>Photo : cours de cuisine</small></div>
+      <div class="vignette" style="background:linear-gradient(135deg,var(--ciel),#b7d4ea)"><small>Photo : sortie du dimanche</small></div>
+      <div class="vignette" style="background:linear-gradient(135deg,var(--corail-pale),#f3b9a8)"><small>Photo : assemblée générale</small></div>
+    </div>
+    <p class="galerie-liens"><a href="https://www.youtube.com/channel/UCE1wumbw4oHF0VwHxR0JXiA" target="_blank" rel="noopener">Chaîne YouTube de la CFFO ↗</a> · <a href="https://www.youtube.com/@logementcffottawa3049" target="_blank" rel="noopener">Chaîne YouTube du projet logement ↗</a></p>
+  </div>
+</section>
+
+<!-- INFOLETTRES -->
+<section id="nouvelles" aria-labelledby="titre-nouvelles" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="entete-section">
+      <div>
+        <span class="eyebrow">Infolettres</span>
+        <h2 id="titre-nouvelles">Nos trois dernières infolettres</h2>
+        <p>Quatre fois par année — en février, mai, août et novembre —, des nouvelles de la Coalition, des activités et des projets.</p>
+      </div>
+      <a data-ouvre-contact href="#contact" class="btn btn-contour">Recevoir l'infolettre par courriel</a>
+    </div>
+    <div class="cartes-info">
+      <article class="carte-info recente">
+        <div class="mois"><b>Novembre</b><span>2026</span></div><span class="nouveau">Nouveau</span>
+        <h3>Spécial automne</h3>
+        <p>Retour sur les activités de l'automne, sorties à venir et nouvelles du projet logement.</p>
+        <a href="#" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
+      </article>
+      <article class="carte-info">
+        <div class="mois"><b>Août</b><span>2026</span></div>
+        <h3>Bilan de l'été</h3>
+        <p>Les sorties du dimanche, la danse et l'assemblée générale annuelle.</p>
+        <a href="#" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
+      </article>
+      <article class="carte-info">
+        <div class="mois"><b>Mai</b><span>2026</span></div>
+        <h3>Le printemps à la CFFO</h3>
+        <p>Les activités du printemps, les inscriptions et les nouvelles du projet logement.</p>
+        <a href="#" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
+      </article>
+    </div>
+    <div class="archives">
+      <div class="archives-tete">
+        <h3>Archives des infolettres</h3>
+        <p>Toutes les infolettres précédentes, classées par année.</p>
+      </div>
+      <details class="annee" open>
+        <summary><span>2026</span><small>1 infolettre</small></summary>
+        <div class="puces"><a href="#">Février 2026</a></div>
+      </details>
+      <details class="annee">
+        <summary><span>2025</span><small>4 infolettres</small></summary>
+        <div class="puces"><a href="#">Novembre 2025</a><a href="#">Août 2025</a><a href="#">Mai 2025</a><a href="#">Février 2025</a></div>
+      </details>
+      <details class="annee">
+        <summary><span>2024</span><small>4 infolettres</small></summary>
+        <div class="puces"><a href="#">Novembre 2024</a><a href="#">Août 2024</a><a href="#">Mai 2024</a><a href="#">Février 2024</a></div>
+      </details>
+      <p class="rapports"><b>Rapports annuels :</b> <a href="#">Rapport de la présidente 2026</a> · <a href="#">Rapport de la présidente 2025</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- APPEL AUX DONS -->
+<section class="bande-don" aria-labelledby="titre-don" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h2 id="titre-don">Nos activités existent grâce à vos dons</h2>
+      <p>La CFFO fonctionne uniquement grâce à la générosité de ses donateurs. Chaque don, petit ou grand, permet d'offrir des activités et du soutien aux familles. Un reçu fiscal est remis pour tout don.</p>
+    </div>
+    <a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" class="btn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 20.8 5 23 8.3 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg>Je fais un don</a>
+  </div>
+</section>
+
+<!-- ADHÉSION -->
+<section id="adhesion" class="adhesion" aria-labelledby="titre-adhesion">
+  <div class="wrap adhesion-grille">
+    <div class="prix">
+      <span class="ruban">Renouvellement en décembre</span>
+      <span class="eyebrow">Adhésion annuelle</span>
+      <p class="montant">30 $ <small>/ an</small></p>
+      <p style="color:var(--gris);margin-top:.4rem">Pour une personne ou pour toute une famille.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Participer aux activités sociales et sportives</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Recevoir nos communications régulières</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Rencontrer d'autres familles</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Voter à l'assemblée générale annuelle</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>Faire avancer les dossiers logement, emploi et éducation</li>
+      </ul>
+      <a href="#adhesion-formulaire" data-ouvre-adhesion class="btn btn-primaire">Adhérer ou renouveler</a>
+    </div>
+    <div>
+      <span class="eyebrow">Devenir membre</span>
+      <h2 id="titre-adhesion">Rejoindre la Coalition, c'est simple</h2>
+      <div class="etapes">
+        <div class="etape"><span class="num">1</span><div><h3>Remplissez le formulaire</h3><p>En ligne, en français ou en anglais. Ouvert à toute personne de 18 ans et plus qui partage notre objectif d'inclusion.</p></div></div>
+        <div class="etape"><span class="num">2</span><div><h3>Payez votre cotisation</h3><p>Par virement Interac à paiements@cffo-ottawa.org, avec le code reçu après le formulaire.</p></div></div>
+        <div class="etape"><span class="num">3</span><div><h3>Recevez votre reçu</h3><p>Dès que votre paiement est confirmé, votre reçu PDF vous est envoyé par courriel. Bienvenue dans la famille!</p></div></div>
+      </div>
+      <div class="soutenir">
+        <div class="soleil-bg"><h3>Faire un don</h3><p>Reçu fiscal disponible : nous sommes un organisme de bienfaisance enregistré.</p><a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener">Donner via CanadaHelps →</a></div>
+        <div class="corail-bg"><h3>Devenir bénévole</h3><p>Un peu de temps pour l'administration ou les activités? Écrivez-nous!</p><a data-ouvre-contact href="#contact">Offrir mon aide →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- PIED DE PAGE -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <a href="#" class="logo" aria-label="CFFO, accueil">
+          <span class="logo-tuile"><img class="logo-mark" src="data:image/webp;base64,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" alt="Logo CFFO" width="64" height="64"></span>
+        </a>
+        <p class="devise">L'union fait la force!</p>
+        <p style="opacity:.8;font-size:.92rem">Coalition des familles francophones d'Ottawa de personnes avec déficience intellectuelle ou handicap de développement.</p>
+        <p class="suivez">Suivez-nous</p>
+        <div class="sociaux">
+          <a href="https://www.facebook.com/Coalition-des-familles-francophones-dOttawa-CFFO-2184183791806028/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v9h4v-9h3l1-4h-4V8.8c0-.5.3-.8 1-.8z"/></svg></a>
+          <a href="https://www.x.com/OTTAWA_CFFO" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a href="https://www.youtube.com/channel/UCE1wumbw4oHF0VwHxR0JXiA" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h3>Explorer</h3>
+        <ul><li><a href="#mission">Qui sommes-nous</a></li><li><a href="#activites">Activités</a></li><li><a href="#logement">Projet logement</a></li><li><a href="#">Comités et projets</a></li><li><a href="#galerie">Galerie photos et vidéos</a></li></ul>
+      </div>
+      <div>
+        <h3>Participer</h3>
+        <ul><li><a href="#adhesion">Devenir membre</a></li><li><a href="#">Devenir partenaire</a></li><li><a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener">Faire un don</a></li><li><a href="#">Bénévolat</a></li><li><a href="#nouvelles">Infolettres</a></li></ul>
+      </div>
+      <div>
+        <h3>Nous joindre</h3>
+        <ul>
+          <li>CP 91545 Mer Bleue<br>Orléans (Ontario) K1W 0A6</li>
+          <li><a data-ouvre-contact href="mailto:info@cffo-ottawa.org">info@cffo-ottawa.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pied-bas">
+      <span>© 2026 CFFO · Organisme de bienfaisance enregistré n° <a class="no-bienf" href="https://apps.cra-arc.gc.ca/ebci/hacc/srch/pub/dsplyBscSrch?request_locale=fr" target="_blank" rel="noopener" title="Vérifier dans la liste officielle de l'Agence du revenu du Canada">84088 5438 RR 0001 ✓</a></span>
+      <span><a href="#gestion" data-ouvre-gestion>Espace gestion (démo)</a> · <a href="#">Accessibilité</a> · <a href="#">Confidentialité</a> · <a href="#" class="bascule-langue">English</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- FENÊTRE : FORMULAIRE DE CONTACT -->
+<dialog class="fenetre" id="fen-contact" aria-labelledby="titre-contact">
+  <div class="fen-tete">
+    <div><h2 id="titre-contact">Écrivez-nous</h2><p>Nous vous répondrons dans les meilleurs délais.</p></div>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="fen-corps">
+    <form id="form-contact" novalidate>
+      <div class="deux">
+        <div class="champ"><label for="c-nom">Votre nom</label><input id="c-nom" name="nom" autocomplete="name" required><span class="erreur">Veuillez indiquer votre nom.</span></div>
+        <div class="champ"><label for="c-courriel">Votre courriel</label><input id="c-courriel" name="courriel" type="email" autocomplete="email" required><span class="erreur">Veuillez indiquer un courriel valide.</span></div>
+      </div>
+      <div class="champ"><label for="c-tel">Téléphone <small>(facultatif)</small></label><input id="c-tel" name="tel" type="tel" autocomplete="tel"></div>
+      <div class="champ"><label for="c-sujet">Sujet</label>
+        <select id="c-sujet" name="sujet">
+          <option>Renseignements généraux</option>
+          <option>Devenir membre</option>
+          <option>Activités et inscriptions</option>
+          <option>Projet logement</option>
+          <option>Bénévolat</option>
+          <option>Dons et reçus fiscaux</option>
+          <option>Partenariat</option>
+        </select></div>
+      <div class="champ"><label for="c-msg">Votre message</label><textarea id="c-msg" name="message" required></textarea><span class="erreur">Veuillez écrire votre message.</span></div>
+      <button type="submit" class="btn btn-primaire">Envoyer le message</button>
+      <p class="note-demo">Maquette : le formulaire n'envoie pas encore de message.</p>
+    </form>
+    <div class="succes" id="contact-succes" hidden>
+      <div class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>Merci, votre message est envoyé!</h2>
+      <p>Nous vous répondrons bientôt.</p>
+      <button type="button" class="btn btn-primaire" data-fermer>Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- FENÊTRE : FAIRE UN DON -->
+<dialog class="fenetre" id="fen-don" aria-labelledby="titre-fen-don">
+  <div class="fen-tete">
+    <div><h2 id="titre-fen-don">Faire un don</h2><p>Merci! Choisissez la façon qui vous convient.</p></div>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="fen-corps choix-don">
+    <div class="option-don">
+      <h3><span class="ic vert-bg"><svg viewBox="0 0 24 24" fill="none" stroke="#1F5A29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>Virement Interac</h3>
+      <ol>
+        <li>Dans votre application bancaire, choisissez « Virement Interac ».</li>
+        <li>Envoyez votre don à l'adresse ci-dessous.</li>
+        <li>Dans le message, indiquez votre nom et votre adresse postale pour recevoir votre reçu fiscal.</li>
+      </ol>
+      <div class="copie"><code id="courriel-don">paiements@cffo-ottawa.org</code><button type="button" id="copier-don"><span class="t-copier">Copier</span><span class="t-copie" hidden>Copié ✓</span></button></div>
+    </div>
+    <p class="ou">ou</p>
+    <div class="option-don">
+      <h3><span class="ic soleil-bg"><svg viewBox="0 0 24 24" fill="#D9583B"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5 20.8 5 23 8.3 21.5 11.8 19.5 16.4 12 21 12 21z"/></svg></span>En ligne avec CanadaHelps</h3>
+      <ul>
+        <li>✓ Carte de crédit, PayPal ou autres modes de paiement</li>
+        <li>✓ Don unique ou mensuel</li>
+        <li>✓ Reçu fiscal envoyé automatiquement par courriel</li>
+      </ul>
+      <a href="https://www.canadahelps.org/en/dn/143798" class="btn btn-don" target="_blank" rel="noopener">Donner sur CanadaHelps ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<!-- FENÊTRE : CALENDRIER COMPLET -->
+<dialog class="fenetre" id="fen-calendrier" aria-labelledby="titre-calendrier">
+  <div class="fen-tete">
+    <div><h2 id="titre-calendrier">Toutes les activités</h2><p>Choisissez une activité pour vous inscrire.</p></div>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="fen-corps">
+    <div class="cal-liste" id="cal-liste"></div>
+    <p class="note-demo">Maquette : dates et montants donnés à titre d'exemple.</p>
+  </div>
+</dialog>
+
+<!-- FENÊTRE : INSCRIPTION À UNE ACTIVITÉ -->
+<dialog class="fenetre" id="fen-inscription" aria-labelledby="titre-inscription">
+  <div class="fen-tete">
+    <div><h2 id="titre-inscription">Inscription à une activité</h2><p>Remplissez le formulaire, puis payez par virement Interac.</p></div>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="fen-corps">
+    <form id="form-inscription" novalidate>
+      <div class="champ"><label for="i-activite">Activité</label><select id="i-activite" name="activite"></select></div>
+      <div class="deux">
+        <div class="champ"><label for="i-nom">Nom du participant</label><input id="i-nom" name="nom" autocomplete="name" required><span class="erreur">Veuillez indiquer le nom du participant.</span></div>
+        <div class="champ"><label for="i-age">Groupe d'âge</label><select id="i-age" name="age"><option>12 à 21 ans</option><option>21 ans et plus</option></select></div>
+      </div>
+      <div class="champ"><label for="i-parent">Parent ou personne responsable <small>(facultatif)</small></label><input id="i-parent" name="parent"></div>
+      <div class="deux">
+        <div class="champ"><label for="i-courriel">Courriel</label><input id="i-courriel" name="courriel" type="email" autocomplete="email" required><span class="erreur">Veuillez indiquer un courriel valide.</span></div>
+        <div class="champ"><label for="i-tel">Téléphone <small>(facultatif)</small></label><input id="i-tel" name="tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="champ"><label for="i-besoins">Besoins particuliers, allergies <small>(facultatif)</small></label><textarea id="i-besoins" name="besoins" style="min-height:80px"></textarea></div>
+      <div class="montant-total"><span>Montant à payer</span><b id="i-montant">—</b></div>
+      <button type="submit" class="btn btn-primaire">Envoyer mon inscription</button>
+      <p class="note-demo">Maquette : rien n'est envoyé. Les inscriptions s'ajoutent à l'espace gestion (démo).</p>
+    </form>
+    <div class="succes" id="inscription-succes" hidden>
+      <div class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>Inscription reçue!</h2>
+      <p>Votre code : <span class="code-ref" id="i-code">—</span></p>
+      <div class="paiement-etapes" id="i-paiement">
+        <b>Pour confirmer votre place, payez <span id="i-montant-ok">—</span> :</b>
+        <ol>
+          <li>Dans votre application bancaire, choisissez « Virement Interac ».</li>
+          <li>Envoyez le montant à paiements@cffo-ottawa.org.</li>
+          <li>Dans le message du virement, écrivez votre code.</li>
+        </ol>
+      </div>
+      <p id="i-gratuit" hidden>Cette activité est gratuite : aucun paiement n'est requis.</p>
+      <p>Votre reçu PDF vous sera envoyé par courriel dès que votre paiement sera confirmé.</p>
+      <button type="button" class="btn btn-primaire" data-fermer>Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- FENÊTRE : ADHÉSION / RENOUVELLEMENT -->
+<dialog class="fenetre" id="fen-adhesion" aria-labelledby="titre-fen-adhesion">
+  <div class="fen-tete">
+    <div><h2 id="titre-fen-adhesion">Adhésion à la CFFO</h2><p>30 $ par année, pour une personne ou toute une famille.</p></div>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="fen-corps">
+    <form id="form-adhesion" novalidate>
+      <fieldset class="champ-groupe"><legend>Type de demande</legend>
+        <div class="radios"><label><input type="radio" name="type" value="Nouvelle adhésion" checked>Nouvelle adhésion</label><label><input type="radio" name="type" value="Renouvellement">Renouvellement</label></div>
+      </fieldset>
+      <div class="deux">
+        <div class="champ"><label for="a-nom">Nom complet</label><input id="a-nom" name="nom" autocomplete="name" required><span class="erreur">Veuillez indiquer votre nom.</span></div>
+        <div class="champ"><label for="a-courriel">Courriel</label><input id="a-courriel" name="courriel" type="email" autocomplete="email" required><span class="erreur">Veuillez indiquer un courriel valide.</span></div>
+      </div>
+      <div class="deux">
+        <div class="champ"><label for="a-tel">Téléphone <small>(facultatif)</small></label><input id="a-tel" name="tel" type="tel" autocomplete="tel"></div>
+        <div class="champ"><label for="a-langue">Langue de communication</label><select id="a-langue" name="langue"><option>Français</option><option>Anglais</option></select></div>
+      </div>
+      <div class="champ"><label for="a-adresse">Adresse postale</label><input id="a-adresse" name="adresse" autocomplete="street-address" required><span class="erreur">Veuillez indiquer votre adresse.</span></div>
+      <div class="champ"><label for="a-famille">Autres membres de la famille <small>(facultatif)</small></label><input id="a-famille" name="famille"></div>
+      <div class="montant-total"><span>Cotisation annuelle</span><b>30 $</b></div>
+      <button type="submit" class="btn btn-primaire">Envoyer ma demande</button>
+      <p class="note-demo">Maquette : rien n'est envoyé. Les demandes s'ajoutent à l'espace gestion (démo).</p>
+    </form>
+    <div class="succes" id="adhesion-succes" hidden>
+      <div class="rond"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <h2>Merci, demande reçue!</h2>
+      <p>Votre code : <span class="code-ref" id="a-code">—</span></p>
+      <div class="paiement-etapes">
+        <b>Pour compléter votre adhésion, payez 30 $ :</b>
+        <ol>
+          <li>Dans votre application bancaire, choisissez « Virement Interac ».</li>
+          <li>Envoyez le montant à paiements@cffo-ottawa.org.</li>
+          <li>Dans le message du virement, écrivez votre code.</li>
+        </ol>
+      </div>
+      <p>Votre reçu PDF vous sera envoyé par courriel dès que votre paiement sera confirmé.</p>
+      <button type="button" class="btn btn-primaire" data-fermer>Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- FENÊTRE : ESPACE GESTION (DÉMO) -->
+<dialog class="fenetre large" id="fen-gestion" aria-labelledby="titre-gestion">
+  <div class="fen-tete">
+    <div><h2 id="titre-gestion">Espace gestion</h2><p>Réservé aux bénévoles. Quand le virement Interac arrive, cliquez sur « Confirmer le paiement » : le reçu PDF part automatiquement.</p></div>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="fen-corps">
+    <div class="gestion-resume" id="g-resume"></div>
+    <div class="gestion-filtres" id="g-filtres" role="group" aria-label="Filtrer">
+      <button type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+      <button type="button" data-filtre="attente" aria-pressed="false">En attente</button>
+      <button type="button" data-filtre="paye" aria-pressed="false">Payé</button>
+      <button type="button" data-filtre="adhesion" aria-pressed="false">Adhésions</button>
+      <button type="button" data-filtre="inscription" aria-pressed="false">Inscriptions</button>
+    </div>
+    <div class="tableau-wrap">
+      <table class="gestion">
+        <thead><tr><th>Code</th><th>Date</th><th>Nom</th><th>Objet</th><th>Montant</th><th>Statut</th><th>Action</th></tr></thead>
+        <tbody id="g-lignes"></tbody>
+      </table>
+    </div>
+    <p class="note-demo">Maquette : en production, cette liste serait protégée par un mot de passe et les reçus partiraient vraiment par courriel.</p>
+  </div>
+</dialog>
+
+<!-- FENÊTRE : REÇU -->
+<dialog class="fenetre" id="fen-recu" aria-labelledby="titre-recu">
+  <div class="fen-tete">
+    <div><h2 id="titre-recu">Reçu envoyé</h2><p id="recu-envoye">—</p></div>
+    <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+  </div>
+  <div class="fen-corps">
+    <div class="recu" id="recu-contenu"></div>
+    <div class="boutons-ligne">
+      <button type="button" class="btn btn-primaire" id="recu-imprimer">Enregistrer en PDF</button>
+      <button type="button" class="btn btn-contour" data-fermer>Fermer</button>
+    </div>
+    <p class="note-demo">Maquette : choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p>
+  </div>
+</dialog>
+
+<div class="bandeau-maquette" aria-hidden="true">Maquette — prototype</div>
+
+<script>
+  // Menu mobile
+  const burger=document.querySelector('.burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>{const o=menu.classList.toggle('ouvert');burger.setAttribute('aria-expanded',o)});
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('ouvert');burger.setAttribute('aria-expanded',false)}));
+  // Taille du texte
+  let taille=18;
+  document.querySelectorAll('[data-taille]').forEach(b=>b.addEventListener('click',()=>{
+    taille=Math.min(24,Math.max(15,taille+Number(b.dataset.taille)*2));
+    document.documentElement.style.setProperty('--base',taille+'px');
+  }));
+  // Contraste
+  const c=document.getElementById('contraste');
+  c.addEventListener('click',()=>{const on=document.body.classList.toggle('contraste');c.setAttribute('aria-pressed',on)});
+
+
+  // ===== Fenêtres : contact et don =====
+  const fenContact=document.getElementById('fen-contact'),fenDon=document.getElementById('fen-don');
+  const form=document.getElementById('form-contact'),succes=document.getElementById('contact-succes');
+  function ouvrir(d){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}
+  document.querySelectorAll('[data-ouvre-contact]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+    form.hidden=false;succes.hidden=true;ouvrir(fenContact);setTimeout(()=>document.getElementById('c-nom').focus(),50)}));
+  document.querySelectorAll('[data-ouvre-don]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ouvrir(fenDon)}));
+  document.querySelectorAll('dialog.fenetre').forEach(d=>{
+    d.querySelectorAll('[data-fermer]').forEach(b=>b.addEventListener('click',()=>d.close()));
+    d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  });
+  form.addEventListener('submit',e=>{
+    e.preventDefault();let ok=true;
+    [['c-nom',v=>v.trim()],['c-courriel',v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)],['c-msg',v=>v.trim()]].forEach(([id,t])=>{
+      const el=document.getElementById(id),c=el.closest('.champ'),bon=!!t(el.value);c.classList.toggle('invalide',!bon);if(!bon&&ok){el.focus();ok=false}});
+    if(!ok)return;
+    form.reset();form.hidden=true;succes.hidden=false;
+  });
+  document.getElementById('copier-don').addEventListener('click',function(){
+    const t=document.getElementById('courriel-don').textContent,b=this;
+    const fini=()=>{b.classList.add('ok');b.querySelector('.t-copier').hidden=true;b.querySelector('.t-copie').hidden=false;
+      setTimeout(()=>{b.classList.remove('ok');b.querySelector('.t-copier').hidden=false;b.querySelector('.t-copie').hidden=true},2000)};
+    try{navigator.clipboard.writeText(t).then(fini,()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('courriel-don'));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy')}catch(x){}fini()})}catch(x){fini()}
+  });
+
+  // ===== Bilinguisme FR / EN =====
+  const EN={"CFFO — Coalition des familles francophones d'Ottawa (maquette)": "CFFO — Coalition of Francophone Families of Ottawa (mockup)", "Aller au contenu": "Skip to content", "Taille du texte et contraste": "Text size and contrast", "Texte :": "Text:", "Réduire le texte": "Decrease text size", "Agrandir le texte": "Increase text size", "Contraste élevé": "High contrast", "♥ Donner": "♥ Donate", "Langue": "Language", "CFFO, accueil": "CFFO, home", "Coalition des familles": "Coalition of Francophone", "francophones d'Ottawa": "Families of Ottawa", "Navigation principale": "Main navigation", "Qui sommes-nous": "About us", "Activités": "Activities", "Projet logement": "Housing project", "Nouvelles": "News", "Contact": "Contact", "Devenir membre": "Become a member", "Faire un don": "Donate", "Menu": "Menu", "Depuis 2007 à Ottawa": "In Ottawa since 2007", "Ensemble, les familles sont": "Together, families are", "plus fortes.": "stronger.", "Nous regroupons, informons et représentons les familles francophones d'Ottawa de personnes avec une déficience intellectuelle ou un handicap de développement.": "We bring together, inform and represent Ottawa's French-speaking families of people with an intellectual or developmental disability.", "Rejoindre la Coalition": "Join the Coalition", "Voir les activités": "See our activities", "Photo : une activité de groupe": "Photo: a group activity", "Photo : danse au MIFO": "Photo: dance at MIFO", "Portrait": "Portrait", "« L'union fait la force! »": "“Strength in unity!”", "Notre devise": "Our motto", "Année de fondation": "Year founded", "30 $": "$30", "Adhésion annuelle, personne ou famille": "Annual membership, individual or family", "Ressources dans les deux langues": "Resources in both languages", "Activités dans l'est d'Ottawa": "Activities in east Ottawa", "Une voix francophone pour l'inclusion": "A French-speaking voice for inclusion", "Fondée en 2007 par des familles, la CFFO est dirigée par un conseil d'administration bénévole depuis 2015. Organisme de bienfaisance enregistré.": "Founded by families in 2007, the CFFO has been led by a volunteer board of directors since 2015. Registered charity.", "Notre histoire": "Our story", "Regrouper": "Bring together", "Créer des liens entre les familles grâce à des activités sociales et sportives.": "Connecting families through social and sports activities.", "Informer": "Inform", "Partager l'information utile : infolettres, guides, ressources et liens.": "Sharing useful information: newsletters, guides, resources and links.", "Représenter": "Represent", "Porter la voix des familles francophones, à Ottawa et en Ontario.": "Speaking up for French-speaking families in Ottawa and across Ontario.", "Ouvrir des portes": "Open doors", "Logement, emploi et études postsecondaires : des projets concrets pour l'autonomie.": "Housing, employment and post-secondary education: concrete projects for independence.", "Activités à venir": "Upcoming activities", "On bouge, on cuisine, on sort!": "Let's move, cook and get out!", "Des activités pour les personnes et leurs familles, dans un cadre accueillant et en français.": "Activities for individuals and their families, in a welcoming French-speaking setting.", "Tout le calendrier": "Full calendar", "12 ans et plus": "Ages 12 and up", "MIFO, Orléans": "MIFO, Orléans", "Date à préciser": "Date to be confirmed", "Danse Karumba": "Karumba dance", "Des séances de danse énergiques avec Karim Karumba et Caro. Aucune expérience nécessaire!": "High-energy dance sessions with Karim Karumba and Caro. No experience needed!", "S'inscrire au MIFO →": "Register at MIFO →", "Atelier": "Workshop", "Lieu à préciser": "Location to be confirmed", "Cours de cuisine avec Karly": "Cooking class with Karly", "Apprendre à préparer des repas simples et savoureux, un pas de plus vers l'autonomie.": "Learning to make simple, tasty meals — one more step toward independence.", "En savoir plus →": "Learn more →", "Récurrent": "Recurring", "Région d'Ottawa": "Ottawa area", "Le samedi": "Saturdays", "Les sorties du samedi": "Saturday outings", "Des sorties en groupe pour découvrir la ville, se divertir et se faire des amis.": "Group outings to explore the city, have fun and make friends.", "Voir le programme →": "See the program →", "Projet phare": "Flagship project", "Passage vers mon propre toit!": "Moving into a home of my own!", "Quitter le foyer familial est une grande étape. Notre projet logement documente les défis de la transition vers un logement autonome et propose un guide concret pour accompagner les familles.": "Leaving the family home is a big step. Our housing project documents the challenges of moving into independent housing and offers a practical guide to support families.", "Lire le guide d'accompagnement": "Read the support guide", "Voir le reportage TFO": "Watch the TFO report", "Rapport du projet": "Project report (French)", "Français · PDF": "French · PDF", "Project report": "Project report", "English · PDF": "English · PDF", "Chaîne YouTube du projet": "Project YouTube channel", "Témoignages et événements passés": "Testimonials and past events", "Infolettres et rapports": "Newsletters and reports", "Toutes les nouvelles": "All news", "Novembre 2026": "November 2026", "L'infolettre de novembre est arrivée": "The November newsletter is here", "Retour sur les activités de l'automne, prochaines sorties et nouvelles du projet logement. Bonne lecture!": "A look back at fall activities, upcoming outings and housing project news. Happy reading!", "Lire l'infolettre": "Read the newsletter", "Rapport": "Report", "Rapport de la présidente 2026": "2026 President's report", "Infolettre": "Newsletter", "Août 2026": "August 2026", "Mai 2026": "May 2026", "Février 2026": "February 2026", "Nos activités existent grâce à vos dons": "Our activities exist thanks to your donations", "La CFFO fonctionne uniquement grâce à la générosité de ses donateurs. Chaque don, petit ou grand, permet d'offrir des activités et du soutien aux familles. Un reçu fiscal est remis pour tout don.": "The CFFO runs entirely on the generosity of its donors. Every gift, big or small, helps us offer activities and support to families. A tax receipt is issued for every donation.", "Je fais un don": "Donate now", "Renouvellement en décembre": "Renewal in December", "Adhésion annuelle": "Annual membership", "/ an": "/ year", "Pour une personne ou pour toute une famille.": "For one person or for a whole family.", "Participer aux activités sociales et sportives": "Take part in social and sports activities", "Recevoir nos communications régulières": "Receive our regular updates", "Rencontrer d'autres familles": "Meet other families", "Voter à l'assemblée générale annuelle": "Vote at the annual general meeting", "Faire avancer les dossiers logement, emploi et éducation": "Help move housing, employment and education issues forward", "Remplir le formulaire d'adhésion": "Fill out the membership form", "Rejoindre la Coalition, c'est simple": "Joining the Coalition is easy", "Remplissez le formulaire": "Fill out the form", "En ligne, en français ou en anglais. Ouvert à toute personne de 18 ans et plus qui partage notre objectif d'inclusion.": "Online, in French or English. Open to anyone 18 or older who shares our goal of inclusion.", "Payez votre cotisation": "Pay your fee", "Par virement Interac à info@cffo-ottawa.org, par chèque à l'ordre de la CFFO, ou en personne lors d'une activité.": "By Interac e-Transfer to info@cffo-ottawa.org, by cheque payable to the CFFO, or in person at an activity.", "Bienvenue dans la famille!": "Welcome to the family!", "Vous recevez nos nouvelles et pouvez participer à toutes nos activités.": "You'll receive our news and can join all our activities.", "Reçu fiscal disponible : nous sommes un organisme de bienfaisance enregistré.": "Tax receipts available: we are a registered charity.", "Donner via CanadaHelps →": "Give through CanadaHelps →", "Devenir bénévole": "Volunteer", "Un peu de temps pour l'administration ou les activités? Écrivez-nous!": "Have a little time for admin work or activities? Write to us!", "Offrir mon aide →": "Offer my help →", "L'union fait la force!": "Strength in unity!", "Coalition des familles francophones d'Ottawa de personnes avec déficience intellectuelle ou handicap de développement.": "Coalition of French-speaking families in Ottawa of people with an intellectual or developmental disability.", "Explorer": "Explore", "Comités et projets": "Committees and projects", "Galerie photos et vidéos": "Photo and video gallery", "Participer": "Get involved", "Devenir partenaire": "Become a partner", "Bénévolat": "Volunteering", "Infolettres": "Newsletters", "Nous joindre": "Contact us", "Orléans (Ontario) K4A 2N7": "Orléans, Ontario K4A 2N7", "© 2026 CFFO · Organisme de bienfaisance n° 84088 5438 RR 0001": "© 2026 CFFO · Charitable registration no. 84088 5438 RR 0001", "Accessibilité": "Accessibility", "Confidentialité": "Privacy", "English": "Français", "Maquette — prototype": "Mockup — prototype", "Logo CFFO": "CFFO logo", "Écrivez-nous": "Write to us", "Nous vous répondrons dans les meilleurs délais.": "We'll get back to you as soon as possible.", "Fermer": "Close", "Votre nom": "Your name", "Veuillez indiquer votre nom.": "Please enter your name.", "Votre courriel": "Your email", "Veuillez indiquer un courriel valide.": "Please enter a valid email.", "Téléphone": "Phone", "(facultatif)": "(optional)", "Sujet": "Subject", "Renseignements généraux": "General information", "Activités et inscriptions": "Activities and registration", "Dons et reçus fiscaux": "Donations and tax receipts", "Partenariat": "Partnership", "Votre message": "Your message", "Veuillez écrire votre message.": "Please write your message.", "Envoyer le message": "Send message", "Maquette : le formulaire n'envoie pas encore de message.": "Mockup: this form doesn't send messages yet.", "Merci, votre message est envoyé!": "Thank you, your message has been sent!", "Nous vous répondrons bientôt.": "We'll reply soon.", "Merci! Choisissez la façon qui vous convient.": "Thank you! Choose the option that suits you.", "Virement Interac": "Interac e-Transfer", "Dans votre application bancaire, choisissez « Virement Interac ».": "In your banking app, choose “Interac e-Transfer”.", "Envoyez votre don à l'adresse ci-dessous.": "Send your donation to the address below.", "Dans le message, indiquez votre nom et votre adresse postale pour recevoir votre reçu fiscal.": "In the message, include your name and mailing address to receive your tax receipt.", "Copier": "Copy", "Copié ✓": "Copied ✓", "ou": "or", "En ligne avec CanadaHelps": "Online with CanadaHelps", "✓ Carte de crédit, PayPal ou autres modes de paiement": "✓ Credit card, PayPal or other payment methods", "✓ Don unique ou mensuel": "✓ One-time or monthly gift", "✓ Reçu fiscal envoyé automatiquement par courriel": "✓ Tax receipt emailed automatically", "Donner sur CanadaHelps ↗": "Give on CanadaHelps ↗", "Suivez-nous": "Follow us", "Spécial automne": "Fall special", "Retour sur les activités de l'automne, sorties à venir et nouvelles du projet logement.": "A look back at fall activities, upcoming outings and housing project news.", "Novembre": "November", "La rentrée à la CFFO": "Back to the CFFO", "Le calendrier des activités de l'année et les inscriptions.": "This year's activity calendar and registration.", "Octobre": "October", "Bilan de l'été": "Summer wrap-up", "Les sorties du samedi, la danse et l'assemblée générale annuelle.": "Saturday outings, dance and the annual general meeting.", "Septembre": "September", "Juillet 2026": "July 2026", "Juin 2026": "June 2026", "Avril 2026": "April 2026", "Mars 2026": "March 2026", "Janvier 2026": "January 2026", "8 infolettres": "8 newsletters", "Décembre 2025": "December 2025", "Novembre 2025": "November 2025", "Octobre 2025": "October 2025", "Septembre 2025": "September 2025", "Août 2025": "August 2025", "Juillet 2025": "July 2025", "Juin 2025": "June 2025", "Mai 2025": "May 2025", "Avril 2025": "April 2025", "Mars 2025": "March 2025", "Février 2025": "February 2025", "Janvier 2025": "January 2025", "12 infolettres": "12 newsletters", "Décembre 2024": "December 2024", "Novembre 2024": "November 2024", "Octobre 2024": "October 2024", "Septembre 2024": "September 2024", "Août 2024": "August 2024", "Juillet 2024": "July 2024", "Juin 2024": "June 2024", "Mai 2024": "May 2024", "Avril 2024": "April 2024", "Mars 2024": "March 2024", "Février 2024": "February 2024", "Janvier 2024": "January 2024", "Nos trois dernières infolettres": "Our three latest newsletters", "Chaque mois, des nouvelles de la Coalition, des activités et des projets.": "Every month: news about the Coalition, its activities and projects.", "Recevoir l'infolettre par courriel": "Get the newsletter by email", "Nouveau": "New", "Archives des infolettres": "Newsletter archive", "Toutes les infolettres précédentes, classées par année.": "All previous newsletters, sorted by year.", "Rapports annuels :": "Annual reports:", "Rapport de la présidente 2025": "2025 President's report", "© 2026 CFFO · Organisme de bienfaisance enregistré n°": "© 2026 CFFO · Registered charity no.", "Vérifier dans la liste officielle de l'Agence du revenu du Canada": "Verify in the Canada Revenue Agency's official list"};
+  Object.assign(EN,{
+    "L'union fait":"Strength","la force.":"in unity.",
+    "Organisme de bienfaisance":"Registered charity","Enregistré depuis 2013":"Since 2013",
+    "Fondée en 2007 par des familles, la CFFO est devenue un organisme de bienfaisance enregistré en 2013.":"Founded by families in 2007, the CFFO became a registered charity in 2013.",
+    "Nos activités":"Our activities","On bouge, on cuisine, on sort, on se rassemble":"We move, we cook, we go out, we get together",
+    "S'inscrire →":"Register →","S'inscrire":"Register","12 à 21 ans":"Ages 12 to 21","21 ans et plus":"Ages 21 and up",
+    "Le dimanche":"Sundays","Les sorties du dimanche":"Sunday outings","Fête des familles":"Family party","Pour tous":"Everyone","Orléans":"Orléans","Gratuit":"Free",
+    "Galerie":"Gallery","Photos et vidéos":"Photos and videos",
+    "Quelques souvenirs de nos activités, et les reportages sur nos projets.":"A few memories from our activities, and reports about our projects.",
+    "Reportage TFO":"TFO report","Passage vers mon propre toit! — le projet logement de la CFFO":"Moving into a home of my own! — the CFFO housing project",
+    "Photo : cours de cuisine":"Photo: cooking class","Photo : sortie du dimanche":"Photo: Sunday outing","Photo : assemblée générale":"Photo: general meeting",
+    "Chaîne YouTube de la CFFO ↗":"CFFO YouTube channel ↗","Chaîne YouTube du projet logement ↗":"Housing project YouTube channel ↗",
+    "Quatre fois par année — en février, mai, août et novembre —, des nouvelles de la Coalition, des activités et des projets.":"Four times a year — in February, May, August and November — news about the Coalition, its activities and projects.",
+    "Août":"August","Mai":"May","Le printemps à la CFFO":"Spring at the CFFO",
+    "Les activités du printemps, les inscriptions et les nouvelles du projet logement.":"Spring activities, registration and housing project news.",
+    "Les sorties du dimanche, la danse et l'assemblée générale annuelle.":"Sunday outings, dance and the annual general meeting.",
+    "1 infolettre":"1 newsletter","4 infolettres":"4 newsletters",
+    "Par virement Interac à paiements@cffo-ottawa.org, avec le code reçu après le formulaire.":"By Interac e-Transfer to paiements@cffo-ottawa.org, with the code you get after the form.",
+    "Recevez votre reçu":"Get your receipt",
+    "Dès que votre paiement est confirmé, votre reçu PDF vous est envoyé par courriel. Bienvenue dans la famille!":"As soon as your payment is confirmed, your PDF receipt is emailed to you. Welcome to the family!",
+    "Adhérer ou renouveler":"Join or renew",
+    "CP 91545 Mer Bleue":"PO Box 91545 Mer Bleue","Orléans (Ontario) K1W 0A6":"Orléans, Ontario K1W 0A6","Espace gestion (démo)":"Admin area (demo)",
+    "Toutes les activités":"All activities","Choisissez une activité pour vous inscrire.":"Choose an activity to register.",
+    "Maquette : dates et montants donnés à titre d'exemple.":"Mockup: dates and amounts are examples.",
+    "Inscription à une activité":"Activity registration","Remplissez le formulaire, puis payez par virement Interac.":"Fill out the form, then pay by Interac e-Transfer.",
+    "Activité":"Activity","Nom du participant":"Participant's name","Veuillez indiquer le nom du participant.":"Please enter the participant's name.",
+    "Groupe d'âge":"Age group","Parent ou personne responsable":"Parent or guardian","Courriel":"Email",
+    "Besoins particuliers, allergies":"Special needs, allergies","Montant à payer":"Amount due","Envoyer mon inscription":"Send my registration",
+    "Maquette : rien n'est envoyé. Les inscriptions s'ajoutent à l'espace gestion (démo).":"Mockup: nothing is sent. Registrations are added to the admin area (demo).",
+    "Inscription reçue!":"Registration received!","Votre code :":"Your code:",
+    "Pour confirmer votre place, payez":"To confirm your spot, pay",
+    "Envoyez le montant à paiements@cffo-ottawa.org.":"Send the amount to paiements@cffo-ottawa.org.",
+    "Dans le message du virement, écrivez votre code.":"In the transfer message, write your code.",
+    "Cette activité est gratuite : aucun paiement n'est requis.":"This activity is free: no payment needed.",
+    "Votre reçu PDF vous sera envoyé par courriel dès que votre paiement sera confirmé.":"Your PDF receipt will be emailed to you as soon as your payment is confirmed.",
+    "Adhésion à la CFFO":"CFFO membership","30 $ par année, pour une personne ou toute une famille.":"$30 a year, for one person or a whole family.",
+    "Type de demande":"Request type","Nouvelle adhésion":"New membership","Renouvellement":"Renewal","Adhésion":"Membership",
+    "Nom complet":"Full name","Langue de communication":"Preferred language","Français":"French","Anglais":"English",
+    "Adresse postale":"Mailing address","Veuillez indiquer votre adresse.":"Please enter your address.",
+    "Autres membres de la famille":"Other family members","Cotisation annuelle":"Annual fee","Envoyer ma demande":"Send my request",
+    "Maquette : rien n'est envoyé. Les demandes s'ajoutent à l'espace gestion (démo).":"Mockup: nothing is sent. Requests are added to the admin area (demo).",
+    "Merci, demande reçue!":"Thank you, request received!","Pour compléter votre adhésion, payez 30 $ :":"To complete your membership, pay $30:",
+    "Espace gestion":"Admin area",
+    "Réservé aux bénévoles. Quand le virement Interac arrive, cliquez sur « Confirmer le paiement » : le reçu PDF part automatiquement.":"For volunteers only. When the Interac e-Transfer arrives, click “Confirm payment”: the PDF receipt goes out automatically.",
+    "Filtrer":"Filter","Tout":"All","En attente":"Pending","Payé":"Paid","Adhésions":"Memberships","Inscriptions":"Registrations",
+    "Code":"Code","Date":"Date","Nom":"Name","Objet":"For","Montant":"Amount","Statut":"Status","Action":"Action",
+    "Maquette : en production, cette liste serait protégée par un mot de passe et les reçus partiraient vraiment par courriel.":"Mockup: in production, this list would be password-protected and receipts would really be emailed.",
+    "En attente de paiement":"Awaiting payment","Payées":"Paid","Total reçu":"Total received","Aucune demande.":"No requests.",
+    "Payé ✓":"Paid ✓","Confirmer le paiement":"Confirm payment","Voir le reçu":"View receipt",
+    "Reçu envoyé":"Receipt sent","Paiement confirmé — reçu envoyé":"Payment confirmed — receipt sent","Reçu de paiement":"Payment receipt",
+    "Envoyé automatiquement par courriel à":"Automatically emailed to","Envoyé à":"Sent to",
+    "Coalition des familles francophones d'Ottawa":"Coalition of Francophone Families of Ottawa","Organisme de bienfaisance enregistré n°":"Registered charity no.",
+    "N° de reçu":"Receipt no.","Date du paiement":"Payment date","Reçu de":"Received from","Mode de paiement":"Payment method","Aucun (gratuit)":"None (free)","Référence":"Reference",
+    "Ce reçu confirme votre paiement. Il ne s'agit pas d'un reçu officiel de don aux fins de l'impôt. Merci de votre soutien!":"This receipt confirms your payment. It is not an official donation receipt for tax purposes. Thank you for your support!",
+    "Enregistrer en PDF":"Save as PDF",
+    "Chaque samedi":"Every Saturday","1 à 2 dimanches par mois":"1 to 2 Sundays a month","Quelques fois par année":"A few times a year",
+    "Les rassemblements":"Gatherings","Voir les dates →":"See the dates →",
+    "Rassemblement du temps des fêtes, journée de ressourcement et marche automnale : des moments pour se retrouver en famille.":"Holiday season gathering, recharge day and fall walk: times to get together as families.",
+    "Rassemblement du temps des fêtes":"Holiday season gathering","Journée de ressourcement":"Recharge day","Marche automnale":"Fall walk",
+    "Chaque semaine":"Every week","Dates à venir":"Dates to come","date à venir":"date to come","à venir":"TBA","sam.":"Sat.",
+    "Maquette : choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.":"Mockup: choose “Save as PDF” in the print window."
+  });
+  for(const k of Object.keys(EN)){const n=k.replace(/\s+/g,' ').trim();if(n!==k)EN[n]=EN[k]}
+  const orig=new Map();
+  const noeuds=[];
+  (function collecte(){
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)||!n.nodeValue.trim()?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    let n;while(n=w.nextNode()){orig.set(n,n.nodeValue);noeuds.push(n)}
+  })();
+  const attrs=[...document.querySelectorAll('[aria-label],[alt],[title]')];
+  attrs.forEach(el=>['aria-label','alt','title'].forEach(a=>{if(el.hasAttribute(a))el.dataset['fr'+a.replace('-','')]=el.getAttribute(a)}));
+  const titreFr=document.title;
+  const norm=t=>t.replace(/\s+/g,' ').trim();
+  function langue(l){
+    noeuds.forEach(n=>{const o=orig.get(n),k=norm(o);
+      n.nodeValue=(l==='en'&&EN[k])?o.replace(o.trim(),EN[k]):o});
+    attrs.forEach(el=>['aria-label','alt','title'].forEach(a=>{const fr=el.dataset['fr'+a.replace('-','')];
+      if(fr!==undefined)el.setAttribute(a,(l==='en'&&EN[fr])||fr)}));
+    document.title=(l==='en'&&EN[titreFr])||titreFr;
+    document.documentElement.lang=l;
+    document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+    try{localStorage.setItem('cffo-langue',l)}catch(e){}
+    courante=l;
+    if(typeof surLangue==='function')surLangue();
+  }
+  let courante='fr';
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>langue(b.dataset.lang)));
+  document.querySelector('.bascule-langue').addEventListener('click',e=>{e.preventDefault();langue(courante==='fr'?'en':'fr')});
+  try{if(localStorage.getItem('cffo-langue')==='en')langue('en')}catch(e){}
+</script>
+<script>
+  // ===== Activités, inscriptions, adhésions, espace gestion (démo) =====
+  const T=s=>(courante==='en'&&EN[s])||s;
+  const $=id=>document.getElementById(id);
+  const ACTIVITES={
+    danse:{nom:"Danse Karumba",groupe:"12 ans et plus",lieu:"MIFO, Orléans",prix:10},
+    cuisine:{nom:"Cours de cuisine avec Karly",groupe:"12 à 21 ans",lieu:"Lieu à préciser",prix:15},
+    sorties:{nom:"Les sorties du dimanche",groupe:"21 ans et plus",lieu:"Région d'Ottawa",prix:20},
+    fetes:{nom:"Rassemblement du temps des fêtes",groupe:"Pour tous",lieu:"Orléans",prix:0},
+    ressourcement:{nom:"Journée de ressourcement",groupe:"Pour tous",lieu:"Lieu à préciser",prix:0},
+    marche:{nom:"Marche automnale",groupe:"Pour tous",lieu:"Région d'Ottawa",prix:0}
+  };
+  // [date ou "chaque samedi" ou "" (date à venir), activité]
+  const CALENDRIER=[
+    ["samedi","danse"],
+    ["2026-12-06","sorties"],["2026-12-13","fetes"],["2026-12-20","sorties"],
+    ["2027-01-17","sorties"],["2027-01-20","cuisine"],
+    ["2027-02-07","sorties"],["2027-02-17","cuisine"],["2027-02-21","sorties"],
+    ["","ressourcement"],["","marche"]
+  ];
+  const estDate=j=>/^\d{4}-/.test(j);
+  const loc=()=>courante==='en'?'en-CA':'fr-CA';
+  const dateDe=s=>new Date(s+'T12:00:00');
+  const argent=n=>n===0?T("Gratuit"):(courante==='en'?'$'+n:n+' $');
+  const ouvrirD=d=>{if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')};
+
+  // Demandes (exemples + nouvelles), gardées dans ce navigateur seulement
+  let demandes=[
+    {code:"ADH-1001",date:"2026-11-20",nom:"Marie Tremblay",courriel:"marie@example.com",type:"adhesion",objet:"Renouvellement",montant:30,statut:"paye",recu:"R-2026-031"},
+    {code:"INS-1002",date:"2026-11-24",nom:"Lucas Gagnon",courriel:"famille.gagnon@example.com",type:"inscription",objet:"danse|2026-12-12",montant:10,statut:"attente"},
+    {code:"ADH-1003",date:"2026-11-26",nom:"Famille Ndiaye",courriel:"ndiaye@example.com",type:"adhesion",objet:"Nouvelle adhésion",montant:30,statut:"attente"},
+    {code:"INS-1004",date:"2026-11-27",nom:"Sophie Roy",courriel:"sroy@example.com",type:"inscription",objet:"sorties|2026-12-06",montant:20,statut:"attente"}
+  ];
+  try{const s=localStorage.getItem('cffo-demandes');if(s)demandes=JSON.parse(s)}catch(e){}
+  const sauver=()=>{try{localStorage.setItem('cffo-demandes',JSON.stringify(demandes))}catch(e){}};
+  const objetTexte=d=>{
+    if(d.type==='adhesion')return T("Adhésion")+' — '+T(d.objet);
+    const [cle,jour]=d.objet.split('|'),a=ACTIVITES[cle]||{nom:cle};
+    return T(a.nom)+(estDate(jour||'')?' — '+dateDe(jour).toLocaleDateString(loc(),{day:'numeric',month:'short'}):'');
+  };
+
+  // Calendrier complet
+  function rendreCalendrier(){
+    const liste=$('cal-liste');liste.innerHTML='';let moisPrec='';
+    CALENDRIER.forEach(([jour,cle])=>{
+      const a=ACTIVITES[cle],date=estDate(jour),d=date?dateDe(jour):null;
+      const mois=date?d.toLocaleDateString(loc(),{month:'long',year:'numeric'}):T(jour?"Chaque semaine":"Dates à venir");
+      if(mois!==moisPrec){const m=document.createElement('p');m.className='cal-mois';m.textContent=mois;liste.append(m);moisPrec=mois}
+      const el=document.createElement('div');el.className='cal-item';
+      el.innerHTML=`<div class="cal-date"><b></b><span></span></div>
+        <div class="cal-info"><b></b><span></span></div>
+        <button type="button" class="btn btn-primaire"></button>`;
+      el.querySelector('.cal-date b').textContent=date?d.getDate():(jour?'↻':'?');
+      el.querySelector('.cal-date span').textContent=date?d.toLocaleDateString(loc(),{weekday:'short'}):T(jour?"sam.":"à venir");
+      el.querySelector('.cal-info b').textContent=T(a.nom);
+      el.querySelector('.cal-info span').textContent=T(a.groupe)+' · '+T(a.lieu)+' · '+argent(a.prix);
+      const b=el.querySelector('button');b.textContent=T("S'inscrire");
+      b.addEventListener('click',()=>{$('fen-calendrier').close();ouvrirInscription(cle+'|'+jour)});
+      liste.append(el);
+    });
+  }
+  document.querySelectorAll('[data-ouvre-calendrier]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rendreCalendrier();ouvrirD($('fen-calendrier'))}));
+
+  // Inscription
+  const selAct=$('i-activite'),formI=$('form-inscription');
+  function rendreChoixActivites(){
+    const val=selAct.value;selAct.innerHTML='';
+    CALENDRIER.forEach(([jour,cle])=>{const o=document.createElement('option');o.value=cle+'|'+jour;
+      o.textContent=T(ACTIVITES[cle].nom)+' — '+(estDate(jour)?dateDe(jour).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'}):T(jour?"Chaque samedi":"date à venir"));selAct.append(o)});
+    if(val)selAct.value=val;majMontant();
+  }
+  function majMontant(){const a=ACTIVITES[(selAct.value||'').split('|')[0]];$('i-montant').textContent=a?argent(a.prix):'—'}
+  selAct.addEventListener('change',majMontant);
+  function ouvrirInscription(choix){
+    rendreChoixActivites();
+    if(choix&&!choix.includes('|')){const p=CALENDRIER.find(([,c])=>c===choix);if(p)choix=choix+'|'+p[0]}
+    if(choix)selAct.value=choix;majMontant();
+    formI.hidden=false;$('inscription-succes').hidden=true;ouvrirD($('fen-inscription'));
+    setTimeout(()=>$('i-nom').focus(),50);
+  }
+  document.querySelectorAll('[data-ouvre-inscription]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ouvrirInscription(a.dataset.ouvreInscription)}));
+
+  function valider(regles){let ok=true;regles.forEach(([id,t])=>{const el=$(id),c=el.closest('.champ'),bon=!!t(el.value);c.classList.toggle('invalide',!bon);if(!bon&&ok){el.focus();ok=false}});return ok}
+  const courrielOk=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  const aujourdhui=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const nouveauCode=p=>{let n=1001;demandes.forEach(d=>{const x=parseInt(d.code.split('-')[1]);if(x>=n)n=x+1});return p+'-'+n};
+
+  formI.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!valider([['i-nom',v=>v.trim()],['i-courriel',courrielOk]]))return;
+    const cle=selAct.value.split('|')[0],a=ACTIVITES[cle];
+    const d={code:nouveauCode('INS'),date:aujourdhui(),nom:$('i-nom').value.trim(),courriel:$('i-courriel').value.trim(),type:'inscription',objet:selAct.value,montant:a.prix,statut:a.prix===0?'paye':'attente'};
+    demandes.push(d);sauver();
+    $('i-code').textContent=d.code;$('i-montant-ok').textContent=argent(a.prix);
+    $('i-paiement').hidden=a.prix===0;$('i-gratuit').hidden=a.prix!==0;
+    formI.reset();formI.hidden=true;$('inscription-succes').hidden=false;
+  });
+
+  // Adhésion
+  const formA=$('form-adhesion');
+  document.querySelectorAll('[data-ouvre-adhesion]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+    formA.hidden=false;$('adhesion-succes').hidden=true;ouvrirD($('fen-adhesion'));setTimeout(()=>$('a-nom').focus(),50)}));
+  formA.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!valider([['a-nom',v=>v.trim()],['a-courriel',courrielOk],['a-adresse',v=>v.trim()]]))return;
+    const d={code:nouveauCode('ADH'),date:aujourdhui(),nom:$('a-nom').value.trim(),courriel:$('a-courriel').value.trim(),adresse:$('a-adresse').value.trim(),type:'adhesion',objet:formA.querySelector('input[name=type]:checked').value,montant:30,statut:'attente'};
+    demandes.push(d);sauver();
+    $('a-code').textContent=d.code;
+    formA.reset();formA.hidden=true;$('adhesion-succes').hidden=false;
+  });
+
+  // Espace gestion
+  let filtre='tout';
+  function rendreGestion(){
+    const att=demandes.filter(d=>d.statut==='attente'),pay=demandes.filter(d=>d.statut==='paye');
+    const total=pay.reduce((s,d)=>s+d.montant,0);
+    $('g-resume').innerHTML='';
+    [[att.length,"En attente de paiement"],[pay.length,"Payées"],[argent(total).replace(T("Gratuit"),courante==='en'?'$0':'0 $'),"Total reçu"]].forEach(([v,l])=>{
+      const div=document.createElement('div');div.innerHTML='<b></b><span></span>';div.querySelector('b').textContent=v;div.querySelector('span').textContent=T(l);$('g-resume').append(div)});
+    const tb=$('g-lignes');tb.innerHTML='';
+    const liste=demandes.filter(d=>filtre==='tout'||d.statut===filtre||d.type===filtre).slice().reverse();
+    if(!liste.length){tb.innerHTML='<tr><td colspan="7"></td></tr>';tb.querySelector('td').textContent=T("Aucune demande.");return}
+    liste.forEach(d=>{
+      const tr=document.createElement('tr');
+      const cols=[["Code",d.code],["Date",dateDe(d.date).toLocaleDateString(loc(),{day:'numeric',month:'short'})],["Nom",d.nom],["Objet",objetTexte(d)],["Montant",argent(d.montant)]];
+      cols.forEach(([c,v])=>{const td=document.createElement('td');td.dataset.col=T(c);td.textContent=v;tr.append(td)});
+      const tdS=document.createElement('td');tdS.dataset.col=T("Statut");
+      tdS.innerHTML=`<span class="statut ${d.statut}"></span>`;tdS.firstChild.textContent=d.statut==='paye'?T("Payé ✓"):T("En attente");tr.append(tdS);
+      const tdA=document.createElement('td');tdA.dataset.col=T("Action");
+      const b=document.createElement('button');b.type='button';
+      if(d.statut==='attente'){b.className='btn btn-primaire';b.textContent=T("Confirmer le paiement");
+        b.addEventListener('click',()=>{d.statut='paye';d.recu=nouveauRecu();d.datePaiement=aujourdhui();sauver();rendreGestion();montrerRecu(d,true)})}
+      else{b.className='btn btn-contour';b.textContent=T("Voir le reçu");if(!d.recu){d.recu=nouveauRecu();sauver()}b.addEventListener('click',()=>montrerRecu(d,false))}
+      tdA.append(b);tr.append(tdA);tb.append(tr);
+    });
+  }
+  function nouveauRecu(){let n=31;demandes.forEach(d=>{if(d.recu){const x=parseInt(d.recu.split('-')[2]);if(x>=n)n=x+1}});return 'R-2026-'+String(n).padStart(3,'0')}
+  $('g-filtres').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{filtre=b.dataset.filtre;
+    $('g-filtres').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));rendreGestion()}));
+  document.querySelectorAll('[data-ouvre-gestion]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();rendreGestion();ouvrirD($('fen-gestion'))}));
+
+  // Reçu
+  let recuCourant=null,recuEnvoi=false;
+  function montrerRecu(d,envoi){
+    recuCourant=d;recuEnvoi=envoi;
+    $('titre-recu').textContent=T(envoi?"Paiement confirmé — reçu envoyé":"Reçu de paiement");
+    $('recu-envoye').textContent=(envoi?T("Envoyé automatiquement par courriel à"):T("Envoyé à"))+' '+d.courriel;
+    const logo=document.querySelector('.logo-mark').getAttribute('src');
+    const r=$('recu-contenu');
+    r.innerHTML=`<div class="recu-tete"><div><h3></h3><p></p><p></p></div><img alt=""></div><dl></dl><p class="note"></p>`;
+    r.querySelector('h3').textContent=T("Reçu de paiement");
+    const ps=r.querySelectorAll('.recu-tete p');
+    ps[0].textContent=T("Coalition des familles francophones d'Ottawa")+' — '+(courante==='en'?'PO Box 91545 Mer Bleue, Orléans, Ontario K1W 0A6':'CP 91545 Mer Bleue, Orléans (Ontario) K1W 0A6');
+    ps[1].textContent=T("Organisme de bienfaisance enregistré n°")+' 84088 5438 RR 0001';
+    r.querySelector('img').src=logo;r.querySelector('img').alt=T("Logo CFFO");
+    const dl=r.querySelector('dl');
+    [["N° de reçu",d.recu],["Date du paiement",dateDe(d.datePaiement||d.date).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})],
+     ["Reçu de",d.nom],["Courriel",d.courriel],["Objet",objetTexte(d)],["Montant",argent(d.montant)],["Mode de paiement",d.montant===0?T("Aucun (gratuit)"):T("Virement Interac")],["Référence",d.code]]
+     .forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=T(k);dd.textContent=v;dl.append(dt,dd)});
+    r.querySelector('.note').textContent=T("Ce reçu confirme votre paiement. Il ne s'agit pas d'un reçu officiel de don aux fins de l'impôt. Merci de votre soutien!");
+    const f=$('fen-recu');if(!f.open)ouvrirD(f);
+  }
+  $('recu-imprimer').addEventListener('click',()=>{document.body.classList.add('impression-recu');window.print();setTimeout(()=>document.body.classList.remove('impression-recu'),500)});
+  window.addEventListener('afterprint',()=>document.body.classList.remove('impression-recu'));
+
+  // Changement de langue : on redessine le contenu dynamique
+  function surLangue(){
+    rendreChoixActivites();
+    if($('fen-calendrier').open)rendreCalendrier();
+    if($('fen-gestion').open)rendreGestion();
+    if($('fen-recu').open&&recuCourant)montrerRecu(recuCourant,recuEnvoi);
+  }
+  rendreChoixActivites();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Notes privées (numéros de compte, adresses personnelles) : ne jamais publier
+CFFO-resume-projet.md
+DNS-sauvegarde-*.md
+
+# Outils locaux
+.claude/
+*.tmp
+Thumbs.db
+desktop.ini
