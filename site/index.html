@@ -1231,6 +1231,12 @@
     "Langue de l'infolettre":"Newsletter language",
     "infolettre":"newsletter",
     "infolettres":"newsletters",
+    "Renouvellement 2027 et temps des fêtes":"2027 renewal and holiday season",
+    "Carte de membre 2027, documentaire SOMA sur TFO, foire de transition postsecondaire, bilan des cartes de souhaits et rassemblement des fêtes le 12 décembre.":"2027 membership card, SOMA documentary on TFO, post-secondary transition fair, greeting card results and the holiday gathering on December 12.",
+    "Journée de ressourcement et marché d'Orléans":"Day for Rejuvenation and Orléans market",
+    "Atelier d'art pour les aidants naturels au sanctuaire Humanics, expérience de travail au marché des fermiers d'Orléans, documentaire SOMA et Forum familial.":"Art workshop for caregivers at the Humanics Sanctuary, work experience at the Orléans Farmers' Market, SOMA documentary and Family Forum.",
+    "Cartes de souhaits et activités d'été":"Greeting cards and summer activities",
+    "Levée de fonds par les cartes de souhaits, kiosques au marché d'Orléans et au Festival franco-ontarien, saison de soccer et fête estivale avec BBQ.":"Greeting card fundraiser, booths at the Orléans market and the Franco-Ontarian Festival, soccer season and summer party with BBQ.",
     "CFFO — Coalition des familles francophones d'Ottawa":"CFFO — Coalition of Francophone Families of Ottawa",
     "Vos renseignements servent uniquement à vous répondre. Ils ne sont jamais partagés.":"Your information is only used to reply to you. It is never shared.",
     "Les dates peuvent changer : suivez nos infolettres et notre page Facebook.":"Dates may change: follow our newsletters and our Facebook page.",
@@ -1241,7 +1247,7 @@
     "Chaque samedi":"Every Saturday","1 à 2 dimanches par mois":"1 to 2 Sundays a month","Quelques fois par année":"A few times a year",
     "Les rassemblements":"Gatherings","Voir les dates →":"See the dates →",
     "Rassemblement du temps des fêtes, journée de ressourcement et marche automnale : des moments pour se retrouver en famille.":"Holiday season gathering, recharge day and fall walk: times to get together as families.",
-    "Rassemblement du temps des fêtes":"Holiday season gathering","Journée de ressourcement":"Recharge day","Marche automnale":"Fall walk",
+    "Rassemblement du temps des fêtes":"Holiday season gathering","Journée de ressourcement":"Day for Rejuvenation","Marche automnale":"Fall walk",
     "Chaque semaine":"Every week","Dates à venir":"Dates to come","date à venir":"date to come","à venir":"TBA","sam.":"Sat.",
     "Maquette : choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.":"Mockup: choose “Save as PDF” in the print window."
   });
@@ -1396,7 +1402,7 @@
   const moisSeul=ym=>majuscule(dateMois(ym).toLocaleDateString(loc(),{month:'long'}));
   const couvertureURL=id=>'https://drive.google.com/thumbnail?id='+id+'&sz=w600';
   function etiquettesLangues(i){const s=document.createElement('span');s.className='langues';
-    ['fr','en'].forEach(l=>{if(i[l]){const e=document.createElement('span');e.textContent=l.toUpperCase();s.append(e)}});return s}
+    ['fr','en'].forEach(l=>{if(i[l]||i.bilingue){const e=document.createElement('span');e.textContent=l.toUpperCase();s.append(e)}});return s}
   function boutonCouverture(i,titre){const b=document.createElement('button');b.type='button';b.className='couverture';
     b.setAttribute('aria-label',T("Lire l'infolettre")+' — '+titre);
     const img=document.createElement('img');img.src=couvertureURL(i.fr||i.en);img.alt='';img.loading='lazy';b.append(img);

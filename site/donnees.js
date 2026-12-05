@@ -54,6 +54,7 @@ const CALENDRIER = [
 //   - mois : "AAAA-MM"
 //   - fr / en : identifiant du fichier PDF dans Google Drive
 //     (dans le lien https://drive.google.com/file/d/IDENTIFIANT/view)
+//   - bilingue: true si le même PDF contient le français et l'anglais
 //   - titre / resume : facultatifs (affichés pour les 3 plus récentes)
 //  ⚠️ Le PDF doit être partagé « Tous les utilisateurs disposant du lien ».
 //  Pour ajouter une infolettre : copier une ligne, la mettre en haut, changer
@@ -61,9 +62,12 @@ const CALENDRIER = [
 // ---------------------------------------------------------------------
 const INFOLETTRES = [
   { mois: "2026-11", fr: "19GgqQvy2eiIx3aHwiZz-YL2kUvD3bBv7", en: "1HbRNkh0OAuqIhmAfOpgEVol0IoOPySP8",
-    titre: "Spécial automne", resume: "Retour sur les activités de l'automne, sorties à venir et nouvelles du projet logement." },
-  { mois: "2026-08", fr: "14nLsQWB_VZEnitEFFoxyz24s4qGWXBrG",
-    titre: "Bilan de l'été", resume: "Les sorties du dimanche, la danse et l'assemblée générale annuelle." },
-  { mois: "2026-05", fr: "1xBNCUXQdezZBVVNpqQLnGmXqZnUiloFc",
-    titre: "Le printemps à la CFFO", resume: "Les activités du printemps, les inscriptions et les nouvelles du projet logement." }
+    titre: "Renouvellement 2027 et temps des fêtes",
+    resume: "Carte de membre 2027, documentaire SOMA sur TFO, foire de transition postsecondaire, bilan des cartes de souhaits et rassemblement des fêtes le 12 décembre." },
+  { mois: "2026-08", fr: "14nLsQWB_VZEnitEFFoxyz24s4qGWXBrG", bilingue: true,
+    titre: "Journée de ressourcement et marché d'Orléans",
+    resume: "Atelier d'art pour les aidants naturels au sanctuaire Humanics, expérience de travail au marché des fermiers d'Orléans, documentaire SOMA et Forum familial." },
+  { mois: "2026-05", fr: "1xBNCUXQdezZBVVNpqQLnGmXqZnUiloFc", bilingue: true,
+    titre: "Cartes de souhaits et activités d'été",
+    resume: "Levée de fonds par les cartes de souhaits, kiosques au marché d'Orléans et au Festival franco-ontarien, saison de soccer et fête estivale avec BBQ." }
 ];
