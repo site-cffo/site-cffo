@@ -1406,7 +1406,7 @@
     rec.innerHTML='';arch.innerHTML='';
     LISTE_INFOS.slice(0,3).forEach((i,n)=>{
       const titre=moisAnnee(i.mois);
-      const a=document.createElement('article');a.className='carte-info'+(n===0?' recente':'');
+      const a=document.createElement('article');a.className='carte-info recente';
       a.append(boutonCouverture(i,titre));
       if(n===0){const nv=document.createElement('span');nv.className='nouveau';nv.textContent=T("Nouveau");a.append(nv)}
       const tete=document.createElement('div');tete.className='tete-carte';
@@ -1419,6 +1419,7 @@
       l.addEventListener('click',()=>ouvrirLecteur(i));a.append(l);
       rec.append(a);
     });
+    const blocArchives=arch.closest('.archives');if(blocArchives)blocArchives.hidden=LISTE_INFOS.length<=3;
     const parAnnee={};LISTE_INFOS.slice(3).forEach(i=>{(parAnnee[i.mois.slice(0,4)]=parAnnee[i.mois.slice(0,4)]||[]).push(i)});
     Object.keys(parAnnee).sort().reverse().forEach((an,k)=>{
       const liste=parAnnee[an],d=document.createElement('details');d.className='annee';if(k===0)d.open=true;

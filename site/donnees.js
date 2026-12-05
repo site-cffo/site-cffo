@@ -65,10 +65,5 @@ const INFOLETTRES = [
   { mois: "2026-08", fr: "14nLsQWB_VZEnitEFFoxyz24s4qGWXBrG",
     titre: "Bilan de l'été", resume: "Les sorties du dimanche, la danse et l'assemblée générale annuelle." },
   { mois: "2026-05", fr: "1xBNCUXQdezZBVVNpqQLnGmXqZnUiloFc",
-    titre: "Le printemps à la CFFO", resume: "Les activités du printemps, les inscriptions et les nouvelles du projet logement." },
-  { mois: "2026-02", fr: "1R283sMkSFWS91NVmpMaqh1tFYCjcHclC" },
-  { mois: "2025-11", fr: "1W4C3SXPNqgwpAPS1L7JpALP2WT7oF52u" },
-  { mois: "2025-09", fr: "1u3TRH6Ko75x-kiLVNvdeNGys-q8zgMyo" },
-  { mois: "2025-04", fr: "1WHtvHQ2nnmOTz0Qlbx7Awr6eh3vnvb7e" },
-  { mois: "2025-02", fr: "1FEX2aL48DZvhSGdoJhp0ODS7aLvym3qb" }
+    titre: "Le printemps à la CFFO", resume: "Les activités du printemps, les inscriptions et les nouvelles du projet logement." }
 ];
