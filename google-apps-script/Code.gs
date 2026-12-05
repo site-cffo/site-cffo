@@ -21,7 +21,7 @@ const CONFIG = {
   // Qui reçoit les avis et le rapport (plus tard : info@cffo-ottawa.org)
   ADMIN_COURRIEL: 'cffottawa@gmail.com',
   // Courriel où envoyer les virements Interac (doit être enregistré à la banque)
-  COURRIEL_INTERAC: 'paiements@cffo-ottawa.org',
+  COURRIEL_INTERAC: 'cffottawa@gmail.com',
   NOM_EXPEDITEUR: "CFFO – Coalition des familles francophones d'Ottawa",
 
   ORGANISME: {

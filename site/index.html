@@ -290,6 +290,10 @@
   .video-txt span{opacity:.9;font-size:.95rem}
   .vignette{border-radius:var(--rayon);display:flex;align-items:flex-end;padding:.9rem;border:6px solid #fff;box-shadow:var(--ombre)}
   .vignette small{font-weight:700;font-size:.8rem;color:var(--encre);background:rgba(255,255,255,.8);padding:.2rem .6rem;border-radius:999px}
+  .vignette.video{background-size:cover;background-position:center;text-decoration:none;min-height:150px}
+  .vignette.video:hover{transform:translateY(-3px);transition:transform .2s}
+  .autres-videos{margin-top:1.2rem;background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:0 1.2rem}
+  .carte-info .lien+.lien{margin-top:0;font-size:.9rem}
   .galerie-liens{margin-top:1.2rem;color:var(--gris)}
   .galerie-liens a{font-weight:700;color:var(--vert-fonce)}
   @media (max-width:620px){.galerie-grille{grid-template-columns:1fr 1fr}.video-vedette{grid-column:1/-1;grid-row:auto;min-height:260px}.video-vedette .jouer{inset:1.6rem 0 auto 0;width:64px;height:64px}.vignette{min-height:120px}}
@@ -415,7 +419,7 @@
       <span aria-hidden="true">·</span>
       <a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener"><strong>♥ Donner</strong></a>
       <span aria-hidden="true">·</span>
-      <a data-ouvre-contact href="mailto:info@cffo-ottawa.org">info@cffo-ottawa.org</a>
+      <a data-ouvre-contact href="mailto:cffottawa@gmail.com">cffottawa@gmail.com</a>
       <span aria-hidden="true">·</span>
       <span class="choix-langue" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></span>
     </div>
@@ -491,7 +495,7 @@
         <h2 id="titre-mission">Une voix francophone pour l'inclusion</h2>
         <p>Fondée en 2007 par des familles, la CFFO est devenue un organisme de bienfaisance enregistré en 2013.</p>
       </div>
-      <a href="#" class="btn btn-contour">Notre histoire</a>
+      <a href="https://www.youtube.com/watch?v=j5WpnCMugAA" target="_blank" rel="noopener" class="btn btn-contour">Mot de la présidente (vidéo) ↗</a>
     </div>
     <div class="piliers">
       <article class="pilier">
@@ -603,23 +607,47 @@
         <h2 id="titre-logement">Passage vers mon propre toit!</h2>
         <p>Quitter le foyer familial est une grande étape. Notre projet logement documente les défis de la transition vers un logement autonome et propose un guide concret pour accompagner les familles.</p>
         <div class="actions">
-          <a href="#" class="btn btn-soleil">Lire le guide d'accompagnement</a>
+          <a href="https://img1.wsimg.com/blobby/go/a13011eb-3f02-4832-adff-a9c1f3a13537/downloads/1cn07p0f2_847132.pdf" target="_blank" rel="noopener" class="btn btn-soleil">Lire le guide d'accompagnement (PDF)</a>
         </div>
       </div>
       <div class="ressources">
-        <a href="#" class="ressource">
+        <a href="https://img1.wsimg.com/blobby/go/a13011eb-3f02-4832-adff-a9c1f3a13537/downloads/1cn07vmaf_499036.pdf" target="_blank" rel="noopener" class="ressource">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
-          <span><b>Rapport du projet</b><span>Français · PDF</span></span><span class="fl">→</span>
+          <span><b>Rapport des leçons apprises</b><span>Français · PDF</span></span><span class="fl">→</span>
         </a>
-        <a href="#" class="ressource" lang="en">
+        <a href="https://img1.wsimg.com/blobby/go/a13011eb-3f02-4832-adff-a9c1f3a13537/downloads/1cn07qpp7_54869.pdf" target="_blank" rel="noopener" class="ressource" lang="en">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
-          <span><b>Project report</b><span>English · PDF</span></span><span class="fl">→</span>
+          <span><b>Housing Transition Guide</b><span>English · PDF</span></span><span class="fl">→</span>
+        </a>
+        <a href="https://img1.wsimg.com/blobby/go/a13011eb-3f02-4832-adff-a9c1f3a13537/downloads/1cn082eji_355993.pdf" target="_blank" rel="noopener" class="ressource" lang="en">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>
+          <span><b>Lessons learned report</b><span>English · PDF</span></span><span class="fl">→</span>
         </a>
         <a href="https://www.youtube.com/@logementcffottawa3049" target="_blank" rel="noopener" class="ressource">
           <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 8.5v7l6-3.5z"/><rect x="2" y="4" width="20" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
           <span><b>Chaîne YouTube du projet</b><span>Témoignages et événements passés</span></span><span class="fl">→</span>
         </a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMITÉS ET PROJETS -->
+<section id="comites" aria-labelledby="titre-comites" style="padding-top:1rem">
+  <div class="wrap">
+    <div class="entete-section">
+      <div>
+        <span class="eyebrow">Comités et projets</span>
+        <h2 id="titre-comites">Nos petits comités réalisent de grandes choses</h2>
+        <p>Chaque activité est coordonnée par des membres bénévoles de la CFFO.</p>
+      </div>
+      <a data-ouvre-contact href="#contact" class="btn btn-contour">Participer à un comité</a>
+    </div>
+    <div class="piliers">
+      <article class="pilier"><h3>Conseil d'administration</h3><p>Gère toutes les initiatives de la CFFO, en collaboration avec ses comités et ses membres bénévoles.</p></article>
+      <article class="pilier"><h3>Comité des activités sociales</h3><p>Organise les activités pour tous : souper et danse du temps des fêtes, fête estivale, activités sportives et levées de fonds.</p></article>
+      <article class="pilier"><h3>Comité Éducation</h3><p>Siège au comité consultatif du programme Intégration communautaire par l'éducation coopérative de La Cité.</p></article>
+      <article class="pilier"><h3>JeFFO</h3><p>Jeunesse Franco Fun d'Ottawa : une soirée sociale par mois pour les jeunes neurodivergents de 12 à 21 ans, dans un cadre sans jugement.</p></article>
     </div>
   </div>
 </section>
@@ -635,15 +663,16 @@
       </div>
     </div>
     <div class="galerie-grille">
-      <a href="#" class="video-vedette">
+      <a href="https://tfo.org/regarder/orleans/GP957985" target="_blank" rel="noopener" class="video-vedette">
         <span class="jouer" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="video-txt"><b>Reportage TFO</b><span>Passage vers mon propre toit! — le projet logement de la CFFO</span></span>
+        <span class="video-txt"><b>Reportage TFO</b><span>Production SOMA : la CFFO dans le domaine de l'innovation</span></span>
       </a>
-      <div class="vignette" style="background:linear-gradient(135deg,#cfe7c9,#a9d3a0)"><small>Photo : danse au MIFO</small></div>
-      <div class="vignette" style="background:linear-gradient(135deg,var(--soleil-pale),#f6d08a)"><small>Photo : cours de cuisine</small></div>
-      <div class="vignette" style="background:linear-gradient(135deg,var(--ciel),#b7d4ea)"><small>Photo : sortie du dimanche</small></div>
-      <div class="vignette" style="background:linear-gradient(135deg,var(--corail-pale),#f3b9a8)"><small>Photo : assemblée générale</small></div>
+      <a class="vignette video" href="https://www.youtube.com/watch?v=oxR_6l_1ktQ" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/oxR_6l_1ktQ/hqdefault.jpg)"><small>Club de sorties dans la communauté, 2023</small></a>
+      <a class="vignette video" href="https://www.youtube.com/watch?v=jy5_7rg1BYA" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/jy5_7rg1BYA/hqdefault.jpg)"><small>Fête champêtre, juin 2023</small></a>
+      <a class="vignette video" href="https://www.youtube.com/watch?v=tGzjbV1bmRE" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/tGzjbV1bmRE/hqdefault.jpg)"><small>Fête de Noël, décembre 2022</small></a>
+      <a class="vignette video" href="https://www.youtube.com/watch?v=j5WpnCMugAA" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/j5WpnCMugAA/hqdefault.jpg)"><small>Mot de la présidente, 2017</small></a>
     </div>
+    <details class="annee autres-videos"><summary><span>Autres vidéos</span><small>7 vidéos</small></summary><div class="puces"><a href="https://www.youtube.com/watch?v=amGNjyUaPLU" target="_blank" rel="noopener">Dîner spaghetti champêtre au RAFO, juin 2023</a><a href="https://www.youtube.com/watch?v=1f4u4_-oOg8" target="_blank" rel="noopener">Dîner spaghetti champêtre au RAFO, août 2022</a><a href="https://www.youtube.com/watch?v=8baBLAE3k4Q" target="_blank" rel="noopener">Un documentaire sur Eric Breen</a><a href="https://www.youtube.com/watch?v=dexHTefLKnE" target="_blank" rel="noopener">Le rap du potager ou C'est quoi ton quartier?</a><a href="https://www.youtube.com/watch?v=q4RzkXD54MU" target="_blank" rel="noopener">LIPDUB – Happy (ICEC – La Cité 2014)</a><a href="https://www.youtube.com/watch?v=AAPmGW-GDHA" target="_blank" rel="noopener">Things People With Down's Syndrome Are Tired of Hearing</a><a href="https://vimeo.com/641178302" target="_blank" rel="noopener">Vidéo sur Vimeo</a></div></details>
     <p class="galerie-liens"><a href="https://www.youtube.com/channel/UCE1wumbw4oHF0VwHxR0JXiA" target="_blank" rel="noopener">Chaîne YouTube de la CFFO ↗</a> · <a href="https://www.youtube.com/@logementcffottawa3049" target="_blank" rel="noopener">Chaîne YouTube du projet logement ↗</a></p>
   </div>
 </section>
@@ -664,19 +693,20 @@
         <div class="mois"><b>Novembre</b><span>2026</span></div><span class="nouveau">Nouveau</span>
         <h3>Spécial automne</h3>
         <p>Retour sur les activités de l'automne, sorties à venir et nouvelles du projet logement.</p>
-        <a href="#" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
+        <a href="https://drive.google.com/file/d/19GgqQvy2eiIx3aHwiZz-YL2kUvD3bBv7/view?usp=sharing" target="_blank" rel="noopener" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
+        <a href="https://drive.google.com/file/d/1HbRNkh0OAuqIhmAfOpgEVol0IoOPySP8/view?usp=sharing" target="_blank" rel="noopener" class="lien" lang="en">Newsletter (English) →</a>
       </article>
       <article class="carte-info">
         <div class="mois"><b>Août</b><span>2026</span></div>
         <h3>Bilan de l'été</h3>
         <p>Les sorties du dimanche, la danse et l'assemblée générale annuelle.</p>
-        <a href="#" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
+        <a href="https://drive.google.com/file/d/14nLsQWB_VZEnitEFFoxyz24s4qGWXBrG/view?usp=sharing" target="_blank" rel="noopener" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
       </article>
       <article class="carte-info">
         <div class="mois"><b>Mai</b><span>2026</span></div>
         <h3>Le printemps à la CFFO</h3>
         <p>Les activités du printemps, les inscriptions et les nouvelles du projet logement.</p>
-        <a href="#" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
+        <a href="https://drive.google.com/file/d/1xBNCUXQdezZBVVNpqQLnGmXqZnUiloFc/view?usp=sharing" target="_blank" rel="noopener" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
       </article>
     </div>
     <div class="archives">
@@ -686,17 +716,26 @@
       </div>
       <details class="annee" open>
         <summary><span>2026</span><small>1 infolettre</small></summary>
-        <div class="puces"><a href="#">Février 2026</a></div>
+        <div class="puces"><a href="https://drive.google.com/file/d/1R283sMkSFWS91NVmpMaqh1tFYCjcHclC/view?usp=sharing" target="_blank" rel="noopener">Février 2026</a></div>
       </details>
       <details class="annee">
         <summary><span>2025</span><small>4 infolettres</small></summary>
-        <div class="puces"><a href="#">Novembre 2025</a><a href="#">Août 2025</a><a href="#">Mai 2025</a><a href="#">Février 2025</a></div>
+        <div class="puces"><a href="https://drive.google.com/file/d/1W4C3SXPNqgwpAPS1L7JpALP2WT7oF52u/view?usp=sharing" target="_blank" rel="noopener">Novembre 2025</a><a href="https://drive.google.com/file/d/1u3TRH6Ko75x-kiLVNvdeNGys-q8zgMyo/view?usp=sharing" target="_blank" rel="noopener">Septembre 2025</a><a href="https://drive.google.com/file/d/1WHtvHQ2nnmOTz0Qlbx7Awr6eh3vnvb7e/view?usp=sharing" target="_blank" rel="noopener">Avril 2025</a><a href="https://drive.google.com/file/d/1FEX2aL48DZvhSGdoJhp0ODS7aLvym3qb/view?usp=sharing" target="_blank" rel="noopener">Février 2025</a></div>
       </details>
       <details class="annee">
         <summary><span>2024</span><small>4 infolettres</small></summary>
-        <div class="puces"><a href="#">Novembre 2024</a><a href="#">Août 2024</a><a href="#">Mai 2024</a><a href="#">Février 2024</a></div>
+        <div class="puces"><a href="https://drive.google.com/file/d/1n5HcO-VwPRM2XehGTlvUzhlCIN4FU3TA/view?usp=sharing" target="_blank" rel="noopener">Septembre 2024</a><a href="https://drive.google.com/file/d/1PaG0g5f8h9dQXO-LVeIyXEM-dZe2rp2x/view?usp=sharing" target="_blank" rel="noopener">Mai 2024</a><a href="https://drive.google.com/file/d/1ixSwjHx6bhlnOYc0WwYK0J8iz-5G1ARJ/view?usp=sharing" target="_blank" rel="noopener">Mars 2024</a><a href="https://drive.google.com/file/d/1FD3alD3yq55_s0Q5vi97z-D9SCpicd9n/view?usp=sharing" target="_blank" rel="noopener">Janvier 2024</a></div>
       </details>
-      <p class="rapports"><b>Rapports annuels :</b> <a href="#">Rapport de la présidente 2026</a> · <a href="#">Rapport de la présidente 2025</a></p>
+      <p class="rapports"><b>Rapports annuels :</b> <a href="https://drive.google.com/file/d/1yp-9wVckbvMA4LGH8Pr9_S532uLS4TL-/view?usp=sharing" target="_blank" rel="noopener">Rapport de la présidente 2026</a> · <a href="https://drive.google.com/file/d/1-C2DXKHzhnWDJnMDrq8Yal54I_I_Ggmk/view?usp=sharing" target="_blank" rel="noopener">Rapport de la présidente 2024</a></p>
+    </div>
+    <div class="archives" id="liens-utiles">
+      <div class="archives-tete">
+        <h3>Ressources et liens utiles</h3>
+        <p>Inscriptions, loisirs adaptés et services de soutien dans la région d'Ottawa.</p>
+      </div>
+      <details class="annee" open><summary><span>Inscriptions</span></summary><div class="puces"><a href="https://drive.google.com/file/d/1Zpd_5NRR0_9_EofZSv3Za8sXZ-z7K6B-/view?usp=sharing" target="_blank" rel="noopener">Liens pertinents pour inscriptions (PDF)</a><a href="https://mifo.ca/" target="_blank" rel="noopener">MIFO : cours et inscriptions (Danse Karumba)</a></div></details>
+      <details class="annee"><summary><span>Loisirs, sports et camps</span></summary><div class="puces"><a href="https://www.campmisquah.com/" target="_blank" rel="noopener">Camp Misquah</a><a href="https://sonshinefamilies.ca/" target="_blank" rel="noopener">Sonshine Families</a><a href="https://sportottawa.ca/" target="_blank" rel="noopener">Conseil du sport d'Ottawa</a><a href="http://ottawa.specialolympicsontario.ca/" target="_blank" rel="noopener">Olympiques spéciaux d'Ottawa</a><a href="https://www.cads-ncd.ca/" target="_blank" rel="noopener">Canadian Association for Disabled Skiing (Capitale nationale)</a><a href="https://www.rideaucanoeclub.ca/special-o.html" target="_blank" rel="noopener">Rideau Canoe Club – Olympiques spéciaux</a></div></details>
+      <details class="annee"><summary><span>Services et soutien</span></summary><div class="puces"><a href="https://www.sopdi.ca/" target="_blank" rel="noopener">SOPDI de la région de l'Est</a><a href="https://scsonline.ca/fr/" target="_blank" rel="noopener">Service Coordination Soutien (SCS)</a><a href="https://ontariocaregiver.ca/fr/" target="_blank" rel="noopener">Ontario Caregiver Organization</a></div></details>
     </div>
   </div>
 </section>
@@ -734,13 +773,14 @@
       <h2 id="titre-adhesion">Rejoindre la Coalition, c'est simple</h2>
       <div class="etapes">
         <div class="etape"><span class="num">1</span><div><h3>Remplissez le formulaire</h3><p>En ligne, en français ou en anglais. Ouvert à toute personne de 18 ans et plus qui partage notre objectif d'inclusion.</p></div></div>
-        <div class="etape"><span class="num">2</span><div><h3>Payez votre cotisation</h3><p>Par virement Interac à paiements@cffo-ottawa.org, avec le code reçu après le formulaire.</p></div></div>
+        <div class="etape"><span class="num">2</span><div><h3>Payez votre cotisation</h3><p>Par virement Interac à cffottawa@gmail.com, avec le code reçu après le formulaire.</p></div></div>
         <div class="etape"><span class="num">3</span><div><h3>Recevez votre reçu</h3><p>Dès que votre paiement est confirmé, votre reçu PDF vous est envoyé par courriel. Bienvenue dans la famille!</p></div></div>
       </div>
       <div class="soutenir">
         <div class="soleil-bg"><h3>Faire un don</h3><p>Reçu fiscal disponible : nous sommes un organisme de bienfaisance enregistré.</p><a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener">Donner via CanadaHelps →</a></div>
         <div class="corail-bg"><h3>Devenir bénévole</h3><p>Un peu de temps pour l'administration ou les activités? Écrivez-nous!</p><a data-ouvre-contact href="#contact">Offrir mon aide →</a></div>
       </div>
+      <p class="rapports" id="formulaires-pdf" style="margin-top:1.2rem"><b>Formulaires à imprimer (PDF) :</b> <a href="https://drive.google.com/file/d/1JQO7r-EjqJeqb9HPJUj5O9xd-ksYiyuy/view?usp=sharing" target="_blank" rel="noopener">Adhésion (français)</a> · <a href="https://drive.google.com/file/d/1ArRzLw7mTYkQ7siRa9t2LPyN9IcxpSoI/view?usp=sharing" target="_blank" rel="noopener" lang="en">Registration (English)</a> · <a href="https://drive.google.com/file/d/1DvdjXb-b27jQpKFoELKXVzLMAuLbNNR4/view?usp=sharing" target="_blank" rel="noopener">Partenaires (français)</a> · <a href="https://drive.google.com/file/d/12F0eSI4__09gq3ftXm3iVlU1sKmIB1U_/view?usp=sharing" target="_blank" rel="noopener" lang="en">Partners (English)</a></p>
     </div>
   </div>
 </section>
@@ -766,23 +806,23 @@
       </div>
       <div>
         <h3>Explorer</h3>
-        <ul><li><a href="#mission">Qui sommes-nous</a></li><li><a href="#activites">Activités</a></li><li><a href="#logement">Projet logement</a></li><li><a href="#">Comités et projets</a></li><li><a href="#galerie">Galerie photos et vidéos</a></li></ul>
+        <ul><li><a href="#mission">Qui sommes-nous</a></li><li><a href="#activites">Activités</a></li><li><a href="#logement">Projet logement</a></li><li><a href="#comites">Comités et projets</a></li><li><a href="#galerie">Galerie photos et vidéos</a></li></ul>
       </div>
       <div>
         <h3>Participer</h3>
-        <ul><li><a href="#adhesion">Devenir membre</a></li><li><a href="#">Devenir partenaire</a></li><li><a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener">Faire un don</a></li><li><a href="#">Bénévolat</a></li><li><a href="#nouvelles">Infolettres</a></li></ul>
+        <ul><li><a href="#adhesion">Devenir membre</a></li><li><a href="#formulaires-pdf">Devenir partenaire</a></li><li><a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener">Faire un don</a></li><li><a data-ouvre-contact href="#contact">Bénévolat</a></li><li><a href="#nouvelles">Infolettres</a></li><li><a href="#liens-utiles">Liens utiles</a></li></ul>
       </div>
       <div>
         <h3>Nous joindre</h3>
         <ul>
           <li>CP 91545 Mer Bleue<br>Orléans (Ontario) K1W 0A6</li>
-          <li><a data-ouvre-contact href="mailto:info@cffo-ottawa.org">info@cffo-ottawa.org</a></li>
+          <li><a data-ouvre-contact href="mailto:cffottawa@gmail.com">cffottawa@gmail.com</a></li>
         </ul>
       </div>
     </div>
     <div class="pied-bas">
       <span>© 2026 CFFO · Organisme de bienfaisance enregistré n° <a class="no-bienf" href="https://apps.cra-arc.gc.ca/ebci/hacc/srch/pub/dsplyBscSrch?request_locale=fr" target="_blank" rel="noopener" title="Vérifier dans la liste officielle de l'Agence du revenu du Canada">84088 5438 RR 0001 ✓</a></span>
-      <span><a href="#">Accessibilité</a> · <a href="#">Confidentialité</a> · <a href="#" class="bascule-langue">English</a></span>
+      <span><a href="#accessibilite" data-ouvre-fenetre="fen-accessibilite">Accessibilité</a> · <a href="#confidentialite" data-ouvre-fenetre="fen-confidentialite">Confidentialité</a> · <a href="#" class="bascule-langue">English</a></span>
     </div>
   </div>
 </footer>
@@ -840,7 +880,7 @@
         <li>Envoyez votre don à l'adresse ci-dessous.</li>
         <li>Dans le message, indiquez votre nom et votre adresse postale pour recevoir votre reçu fiscal.</li>
       </ol>
-      <div class="copie"><code id="courriel-don">paiements@cffo-ottawa.org</code><button type="button" id="copier-don"><span class="t-copier">Copier</span><span class="t-copie" hidden>Copié ✓</span></button></div>
+      <div class="copie"><code id="courriel-don">cffottawa@gmail.com</code><button type="button" id="copier-don"><span class="t-copier">Copier</span><span class="t-copie" hidden>Copié ✓</span></button></div>
     </div>
     <p class="ou">ou</p>
     <div class="option-don">
@@ -852,6 +892,26 @@
       </ul>
       <a href="https://www.canadahelps.org/en/dn/143798" class="btn btn-don" target="_blank" rel="noopener">Donner sur CanadaHelps ↗</a>
     </div>
+  </div>
+</dialog>
+
+<!-- FENÊTRE : ACCESSIBILITÉ -->
+<dialog class="fenetre" id="fen-accessibilite" aria-labelledby="titre-access">
+  <div class="fen-tete"><div><h2 id="titre-access">Accessibilité</h2></div><button class="fermer" type="button" data-fermer aria-label="Fermer">×</button></div>
+  <div class="fen-corps">
+    <p>Notre site est conçu pour être facile à lire et à utiliser par tous : police très lisible, gros boutons, navigation au clavier, textes en français et en anglais.</p>
+    <p style="margin-top:.8rem">En haut de chaque page, vous pouvez agrandir ou réduire le texte (A− / A+) et activer le contraste élevé.</p>
+    <p style="margin-top:.8rem">Un problème d'accès? Écrivez-nous à cffottawa@gmail.com : nous corrigerons rapidement.</p>
+  </div>
+</dialog>
+
+<!-- FENÊTRE : CONFIDENTIALITÉ -->
+<dialog class="fenetre" id="fen-confidentialite" aria-labelledby="titre-confid">
+  <div class="fen-tete"><div><h2 id="titre-confid">Confidentialité</h2></div><button class="fermer" type="button" data-fermer aria-label="Fermer">×</button></div>
+  <div class="fen-corps">
+    <p>Les renseignements que vous nous donnez dans nos formulaires (nom, courriel, téléphone, adresse) servent uniquement à gérer votre adhésion, vos inscriptions et à vous répondre.</p>
+    <p style="margin-top:.8rem">Ils sont conservés de façon privée dans le compte Google de la CFFO, accessible seulement aux bénévoles responsables. Ils ne sont jamais vendus ni partagés.</p>
+    <p style="margin-top:.8rem">Pour consulter, corriger ou supprimer vos renseignements, écrivez-nous à cffottawa@gmail.com.</p>
   </div>
 </dialog>
 
@@ -900,7 +960,7 @@
         <b>Pour confirmer votre place, payez <span id="i-montant-ok">—</span> :</b>
         <ol>
           <li>Dans votre application bancaire, choisissez « Virement Interac ».</li>
-          <li>Envoyez le montant à paiements@cffo-ottawa.org.</li>
+          <li>Envoyez le montant à cffottawa@gmail.com.</li>
           <li>Dans le message du virement, écrivez votre code.</li>
         </ol>
       </div>
@@ -946,7 +1006,7 @@
         <b>Pour compléter votre adhésion, payez 30 $ :</b>
         <ol>
           <li>Dans votre application bancaire, choisissez « Virement Interac ».</li>
-          <li>Envoyez le montant à paiements@cffo-ottawa.org.</li>
+          <li>Envoyez le montant à cffottawa@gmail.com.</li>
           <li>Dans le message du virement, écrivez votre code.</li>
         </ol>
       </div>
@@ -978,6 +1038,7 @@
   function ouvrir(d){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','')}
   document.querySelectorAll('[data-ouvre-contact]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
     form.hidden=false;succes.hidden=true;ouvrir(fenContact);setTimeout(()=>document.getElementById('c-nom').focus(),50)}));
+  document.querySelectorAll('[data-ouvre-fenetre]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ouvrir(document.getElementById(a.dataset.ouvreFenetre))}));
   document.querySelectorAll('[data-ouvre-don]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();ouvrir(fenDon)}));
   document.querySelectorAll('dialog.fenetre').forEach(d=>{
     d.querySelectorAll('[data-fermer]').forEach(b=>b.addEventListener('click',()=>d.close()));
@@ -998,7 +1059,7 @@
   });
 
   // ===== Bilinguisme FR / EN =====
-  const EN={"CFFO — Coalition des familles francophones d'Ottawa (maquette)": "CFFO — Coalition of Francophone Families of Ottawa (mockup)", "Aller au contenu": "Skip to content", "Taille du texte et contraste": "Text size and contrast", "Texte :": "Text:", "Réduire le texte": "Decrease text size", "Agrandir le texte": "Increase text size", "Contraste élevé": "High contrast", "♥ Donner": "♥ Donate", "Langue": "Language", "CFFO, accueil": "CFFO, home", "Coalition des familles": "Coalition of Francophone", "francophones d'Ottawa": "Families of Ottawa", "Navigation principale": "Main navigation", "Qui sommes-nous": "About us", "Activités": "Activities", "Projet logement": "Housing project", "Nouvelles": "News", "Contact": "Contact", "Devenir membre": "Become a member", "Faire un don": "Donate", "Menu": "Menu", "Depuis 2007 à Ottawa": "In Ottawa since 2007", "Ensemble, les familles sont": "Together, families are", "plus fortes.": "stronger.", "Nous regroupons, informons et représentons les familles francophones d'Ottawa de personnes avec une déficience intellectuelle ou un handicap de développement.": "We bring together, inform and represent Ottawa's French-speaking families of people with an intellectual or developmental disability.", "Rejoindre la Coalition": "Join the Coalition", "Voir les activités": "See our activities", "Photo : une activité de groupe": "Photo: a group activity", "Photo : danse au MIFO": "Photo: dance at MIFO", "Portrait": "Portrait", "« L'union fait la force! »": "“Strength in unity!”", "Notre devise": "Our motto", "Année de fondation": "Year founded", "30 $": "$30", "Adhésion annuelle, personne ou famille": "Annual membership, individual or family", "Ressources dans les deux langues": "Resources in both languages", "Activités dans l'est d'Ottawa": "Activities in east Ottawa", "Une voix francophone pour l'inclusion": "A French-speaking voice for inclusion", "Fondée en 2007 par des familles, la CFFO est dirigée par un conseil d'administration bénévole depuis 2015. Organisme de bienfaisance enregistré.": "Founded by families in 2007, the CFFO has been led by a volunteer board of directors since 2015. Registered charity.", "Notre histoire": "Our story", "Regrouper": "Bring together", "Créer des liens entre les familles grâce à des activités sociales et sportives.": "Connecting families through social and sports activities.", "Informer": "Inform", "Partager l'information utile : infolettres, guides, ressources et liens.": "Sharing useful information: newsletters, guides, resources and links.", "Représenter": "Represent", "Porter la voix des familles francophones, à Ottawa et en Ontario.": "Speaking up for French-speaking families in Ottawa and across Ontario.", "Ouvrir des portes": "Open doors", "Logement, emploi et études postsecondaires : des projets concrets pour l'autonomie.": "Housing, employment and post-secondary education: concrete projects for independence.", "Activités à venir": "Upcoming activities", "On bouge, on cuisine, on sort!": "Let's move, cook and get out!", "Des activités pour les personnes et leurs familles, dans un cadre accueillant et en français.": "Activities for individuals and their families, in a welcoming French-speaking setting.", "Tout le calendrier": "Full calendar", "12 ans et plus": "Ages 12 and up", "MIFO, Orléans": "MIFO, Orléans", "Date à préciser": "Date to be confirmed", "Danse Karumba": "Karumba dance", "Des séances de danse énergiques avec Karim Karumba et Caro. Aucune expérience nécessaire!": "High-energy dance sessions with Karim Karumba and Caro. No experience needed!", "S'inscrire au MIFO →": "Register at MIFO →", "Atelier": "Workshop", "Lieu à préciser": "Location to be confirmed", "Cours de cuisine avec Karly": "Cooking class with Karly", "Apprendre à préparer des repas simples et savoureux, un pas de plus vers l'autonomie.": "Learning to make simple, tasty meals — one more step toward independence.", "En savoir plus →": "Learn more →", "Récurrent": "Recurring", "Région d'Ottawa": "Ottawa area", "Le samedi": "Saturdays", "Les sorties du samedi": "Saturday outings", "Des sorties en groupe pour découvrir la ville, se divertir et se faire des amis.": "Group outings to explore the city, have fun and make friends.", "Voir le programme →": "See the program →", "Projet phare": "Flagship project", "Passage vers mon propre toit!": "Moving into a home of my own!", "Quitter le foyer familial est une grande étape. Notre projet logement documente les défis de la transition vers un logement autonome et propose un guide concret pour accompagner les familles.": "Leaving the family home is a big step. Our housing project documents the challenges of moving into independent housing and offers a practical guide to support families.", "Lire le guide d'accompagnement": "Read the support guide", "Voir le reportage TFO": "Watch the TFO report", "Rapport du projet": "Project report (French)", "Français · PDF": "French · PDF", "Project report": "Project report", "English · PDF": "English · PDF", "Chaîne YouTube du projet": "Project YouTube channel", "Témoignages et événements passés": "Testimonials and past events", "Infolettres et rapports": "Newsletters and reports", "Toutes les nouvelles": "All news", "Novembre 2026": "November 2026", "L'infolettre de novembre est arrivée": "The November newsletter is here", "Retour sur les activités de l'automne, prochaines sorties et nouvelles du projet logement. Bonne lecture!": "A look back at fall activities, upcoming outings and housing project news. Happy reading!", "Lire l'infolettre": "Read the newsletter", "Rapport": "Report", "Rapport de la présidente 2026": "2026 President's report", "Infolettre": "Newsletter", "Août 2026": "August 2026", "Mai 2026": "May 2026", "Février 2026": "February 2026", "Nos activités existent grâce à vos dons": "Our activities exist thanks to your donations", "La CFFO fonctionne uniquement grâce à la générosité de ses donateurs. Chaque don, petit ou grand, permet d'offrir des activités et du soutien aux familles. Un reçu fiscal est remis pour tout don.": "The CFFO runs entirely on the generosity of its donors. Every gift, big or small, helps us offer activities and support to families. A tax receipt is issued for every donation.", "Je fais un don": "Donate now", "Renouvellement en décembre": "Renewal in December", "Adhésion annuelle": "Annual membership", "/ an": "/ year", "Pour une personne ou pour toute une famille.": "For one person or for a whole family.", "Participer aux activités sociales et sportives": "Take part in social and sports activities", "Recevoir nos communications régulières": "Receive our regular updates", "Rencontrer d'autres familles": "Meet other families", "Voter à l'assemblée générale annuelle": "Vote at the annual general meeting", "Faire avancer les dossiers logement, emploi et éducation": "Help move housing, employment and education issues forward", "Remplir le formulaire d'adhésion": "Fill out the membership form", "Rejoindre la Coalition, c'est simple": "Joining the Coalition is easy", "Remplissez le formulaire": "Fill out the form", "En ligne, en français ou en anglais. Ouvert à toute personne de 18 ans et plus qui partage notre objectif d'inclusion.": "Online, in French or English. Open to anyone 18 or older who shares our goal of inclusion.", "Payez votre cotisation": "Pay your fee", "Par virement Interac à info@cffo-ottawa.org, par chèque à l'ordre de la CFFO, ou en personne lors d'une activité.": "By Interac e-Transfer to info@cffo-ottawa.org, by cheque payable to the CFFO, or in person at an activity.", "Bienvenue dans la famille!": "Welcome to the family!", "Vous recevez nos nouvelles et pouvez participer à toutes nos activités.": "You'll receive our news and can join all our activities.", "Reçu fiscal disponible : nous sommes un organisme de bienfaisance enregistré.": "Tax receipts available: we are a registered charity.", "Donner via CanadaHelps →": "Give through CanadaHelps →", "Devenir bénévole": "Volunteer", "Un peu de temps pour l'administration ou les activités? Écrivez-nous!": "Have a little time for admin work or activities? Write to us!", "Offrir mon aide →": "Offer my help →", "L'union fait la force!": "Strength in unity!", "Coalition des familles francophones d'Ottawa de personnes avec déficience intellectuelle ou handicap de développement.": "Coalition of French-speaking families in Ottawa of people with an intellectual or developmental disability.", "Explorer": "Explore", "Comités et projets": "Committees and projects", "Galerie photos et vidéos": "Photo and video gallery", "Participer": "Get involved", "Devenir partenaire": "Become a partner", "Bénévolat": "Volunteering", "Infolettres": "Newsletters", "Nous joindre": "Contact us", "Orléans (Ontario) K4A 2N7": "Orléans, Ontario K4A 2N7", "© 2026 CFFO · Organisme de bienfaisance n° 84088 5438 RR 0001": "© 2026 CFFO · Charitable registration no. 84088 5438 RR 0001", "Accessibilité": "Accessibility", "Confidentialité": "Privacy", "English": "Français", "Maquette — prototype": "Mockup — prototype", "Logo CFFO": "CFFO logo", "Écrivez-nous": "Write to us", "Nous vous répondrons dans les meilleurs délais.": "We'll get back to you as soon as possible.", "Fermer": "Close", "Votre nom": "Your name", "Veuillez indiquer votre nom.": "Please enter your name.", "Votre courriel": "Your email", "Veuillez indiquer un courriel valide.": "Please enter a valid email.", "Téléphone": "Phone", "(facultatif)": "(optional)", "Sujet": "Subject", "Renseignements généraux": "General information", "Activités et inscriptions": "Activities and registration", "Dons et reçus fiscaux": "Donations and tax receipts", "Partenariat": "Partnership", "Votre message": "Your message", "Veuillez écrire votre message.": "Please write your message.", "Envoyer le message": "Send message", "Maquette : le formulaire n'envoie pas encore de message.": "Mockup: this form doesn't send messages yet.", "Merci, votre message est envoyé!": "Thank you, your message has been sent!", "Nous vous répondrons bientôt.": "We'll reply soon.", "Merci! Choisissez la façon qui vous convient.": "Thank you! Choose the option that suits you.", "Virement Interac": "Interac e-Transfer", "Dans votre application bancaire, choisissez « Virement Interac ».": "In your banking app, choose “Interac e-Transfer”.", "Envoyez votre don à l'adresse ci-dessous.": "Send your donation to the address below.", "Dans le message, indiquez votre nom et votre adresse postale pour recevoir votre reçu fiscal.": "In the message, include your name and mailing address to receive your tax receipt.", "Copier": "Copy", "Copié ✓": "Copied ✓", "ou": "or", "En ligne avec CanadaHelps": "Online with CanadaHelps", "✓ Carte de crédit, PayPal ou autres modes de paiement": "✓ Credit card, PayPal or other payment methods", "✓ Don unique ou mensuel": "✓ One-time or monthly gift", "✓ Reçu fiscal envoyé automatiquement par courriel": "✓ Tax receipt emailed automatically", "Donner sur CanadaHelps ↗": "Give on CanadaHelps ↗", "Suivez-nous": "Follow us", "Spécial automne": "Fall special", "Retour sur les activités de l'automne, sorties à venir et nouvelles du projet logement.": "A look back at fall activities, upcoming outings and housing project news.", "Novembre": "November", "La rentrée à la CFFO": "Back to the CFFO", "Le calendrier des activités de l'année et les inscriptions.": "This year's activity calendar and registration.", "Octobre": "October", "Bilan de l'été": "Summer wrap-up", "Les sorties du samedi, la danse et l'assemblée générale annuelle.": "Saturday outings, dance and the annual general meeting.", "Septembre": "September", "Juillet 2026": "July 2026", "Juin 2026": "June 2026", "Avril 2026": "April 2026", "Mars 2026": "March 2026", "Janvier 2026": "January 2026", "8 infolettres": "8 newsletters", "Décembre 2025": "December 2025", "Novembre 2025": "November 2025", "Octobre 2025": "October 2025", "Septembre 2025": "September 2025", "Août 2025": "August 2025", "Juillet 2025": "July 2025", "Juin 2025": "June 2025", "Mai 2025": "May 2025", "Avril 2025": "April 2025", "Mars 2025": "March 2025", "Février 2025": "February 2025", "Janvier 2025": "January 2025", "12 infolettres": "12 newsletters", "Décembre 2024": "December 2024", "Novembre 2024": "November 2024", "Octobre 2024": "October 2024", "Septembre 2024": "September 2024", "Août 2024": "August 2024", "Juillet 2024": "July 2024", "Juin 2024": "June 2024", "Mai 2024": "May 2024", "Avril 2024": "April 2024", "Mars 2024": "March 2024", "Février 2024": "February 2024", "Janvier 2024": "January 2024", "Nos trois dernières infolettres": "Our three latest newsletters", "Chaque mois, des nouvelles de la Coalition, des activités et des projets.": "Every month: news about the Coalition, its activities and projects.", "Recevoir l'infolettre par courriel": "Get the newsletter by email", "Nouveau": "New", "Archives des infolettres": "Newsletter archive", "Toutes les infolettres précédentes, classées par année.": "All previous newsletters, sorted by year.", "Rapports annuels :": "Annual reports:", "Rapport de la présidente 2025": "2025 President's report", "© 2026 CFFO · Organisme de bienfaisance enregistré n°": "© 2026 CFFO · Registered charity no.", "Vérifier dans la liste officielle de l'Agence du revenu du Canada": "Verify in the Canada Revenue Agency's official list"};
+  const EN={"CFFO — Coalition des familles francophones d'Ottawa (maquette)": "CFFO — Coalition of Francophone Families of Ottawa (mockup)", "Aller au contenu": "Skip to content", "Taille du texte et contraste": "Text size and contrast", "Texte :": "Text:", "Réduire le texte": "Decrease text size", "Agrandir le texte": "Increase text size", "Contraste élevé": "High contrast", "♥ Donner": "♥ Donate", "Langue": "Language", "CFFO, accueil": "CFFO, home", "Coalition des familles": "Coalition of Francophone", "francophones d'Ottawa": "Families of Ottawa", "Navigation principale": "Main navigation", "Qui sommes-nous": "About us", "Activités": "Activities", "Projet logement": "Housing project", "Nouvelles": "News", "Contact": "Contact", "Devenir membre": "Become a member", "Faire un don": "Donate", "Menu": "Menu", "Depuis 2007 à Ottawa": "In Ottawa since 2007", "Ensemble, les familles sont": "Together, families are", "plus fortes.": "stronger.", "Nous regroupons, informons et représentons les familles francophones d'Ottawa de personnes avec une déficience intellectuelle ou un handicap de développement.": "We bring together, inform and represent Ottawa's French-speaking families of people with an intellectual or developmental disability.", "Rejoindre la Coalition": "Join the Coalition", "Voir les activités": "See our activities", "Photo : une activité de groupe": "Photo: a group activity", "Photo : danse au MIFO": "Photo: dance at MIFO", "Portrait": "Portrait", "« L'union fait la force! »": "“Strength in unity!”", "Notre devise": "Our motto", "Année de fondation": "Year founded", "30 $": "$30", "Adhésion annuelle, personne ou famille": "Annual membership, individual or family", "Ressources dans les deux langues": "Resources in both languages", "Activités dans l'est d'Ottawa": "Activities in east Ottawa", "Une voix francophone pour l'inclusion": "A French-speaking voice for inclusion", "Fondée en 2007 par des familles, la CFFO est dirigée par un conseil d'administration bénévole depuis 2015. Organisme de bienfaisance enregistré.": "Founded by families in 2007, the CFFO has been led by a volunteer board of directors since 2015. Registered charity.", "Notre histoire": "Our story", "Regrouper": "Bring together", "Créer des liens entre les familles grâce à des activités sociales et sportives.": "Connecting families through social and sports activities.", "Informer": "Inform", "Partager l'information utile : infolettres, guides, ressources et liens.": "Sharing useful information: newsletters, guides, resources and links.", "Représenter": "Represent", "Porter la voix des familles francophones, à Ottawa et en Ontario.": "Speaking up for French-speaking families in Ottawa and across Ontario.", "Ouvrir des portes": "Open doors", "Logement, emploi et études postsecondaires : des projets concrets pour l'autonomie.": "Housing, employment and post-secondary education: concrete projects for independence.", "Activités à venir": "Upcoming activities", "On bouge, on cuisine, on sort!": "Let's move, cook and get out!", "Des activités pour les personnes et leurs familles, dans un cadre accueillant et en français.": "Activities for individuals and their families, in a welcoming French-speaking setting.", "Tout le calendrier": "Full calendar", "12 ans et plus": "Ages 12 and up", "MIFO, Orléans": "MIFO, Orléans", "Date à préciser": "Date to be confirmed", "Danse Karumba": "Karumba dance", "Des séances de danse énergiques avec Karim Karumba et Caro. Aucune expérience nécessaire!": "High-energy dance sessions with Karim Karumba and Caro. No experience needed!", "S'inscrire au MIFO →": "Register at MIFO →", "Atelier": "Workshop", "Lieu à préciser": "Location to be confirmed", "Cours de cuisine avec Karly": "Cooking class with Karly", "Apprendre à préparer des repas simples et savoureux, un pas de plus vers l'autonomie.": "Learning to make simple, tasty meals — one more step toward independence.", "En savoir plus →": "Learn more →", "Récurrent": "Recurring", "Région d'Ottawa": "Ottawa area", "Le samedi": "Saturdays", "Les sorties du samedi": "Saturday outings", "Des sorties en groupe pour découvrir la ville, se divertir et se faire des amis.": "Group outings to explore the city, have fun and make friends.", "Voir le programme →": "See the program →", "Projet phare": "Flagship project", "Passage vers mon propre toit!": "Moving into a home of my own!", "Quitter le foyer familial est une grande étape. Notre projet logement documente les défis de la transition vers un logement autonome et propose un guide concret pour accompagner les familles.": "Leaving the family home is a big step. Our housing project documents the challenges of moving into independent housing and offers a practical guide to support families.", "Lire le guide d'accompagnement": "Read the support guide", "Voir le reportage TFO": "Watch the TFO report", "Rapport du projet": "Project report (French)", "Français · PDF": "French · PDF", "Project report": "Project report", "English · PDF": "English · PDF", "Chaîne YouTube du projet": "Project YouTube channel", "Témoignages et événements passés": "Testimonials and past events", "Infolettres et rapports": "Newsletters and reports", "Toutes les nouvelles": "All news", "Novembre 2026": "November 2026", "L'infolettre de novembre est arrivée": "The November newsletter is here", "Retour sur les activités de l'automne, prochaines sorties et nouvelles du projet logement. Bonne lecture!": "A look back at fall activities, upcoming outings and housing project news. Happy reading!", "Lire l'infolettre": "Read the newsletter", "Rapport": "Report", "Rapport de la présidente 2026": "2026 President's report", "Infolettre": "Newsletter", "Août 2026": "August 2026", "Mai 2026": "May 2026", "Février 2026": "February 2026", "Nos activités existent grâce à vos dons": "Our activities exist thanks to your donations", "La CFFO fonctionne uniquement grâce à la générosité de ses donateurs. Chaque don, petit ou grand, permet d'offrir des activités et du soutien aux familles. Un reçu fiscal est remis pour tout don.": "The CFFO runs entirely on the generosity of its donors. Every gift, big or small, helps us offer activities and support to families. A tax receipt is issued for every donation.", "Je fais un don": "Donate now", "Renouvellement en décembre": "Renewal in December", "Adhésion annuelle": "Annual membership", "/ an": "/ year", "Pour une personne ou pour toute une famille.": "For one person or for a whole family.", "Participer aux activités sociales et sportives": "Take part in social and sports activities", "Recevoir nos communications régulières": "Receive our regular updates", "Rencontrer d'autres familles": "Meet other families", "Voter à l'assemblée générale annuelle": "Vote at the annual general meeting", "Faire avancer les dossiers logement, emploi et éducation": "Help move housing, employment and education issues forward", "Remplir le formulaire d'adhésion": "Fill out the membership form", "Rejoindre la Coalition, c'est simple": "Joining the Coalition is easy", "Remplissez le formulaire": "Fill out the form", "En ligne, en français ou en anglais. Ouvert à toute personne de 18 ans et plus qui partage notre objectif d'inclusion.": "Online, in French or English. Open to anyone 18 or older who shares our goal of inclusion.", "Payez votre cotisation": "Pay your fee", "Par virement Interac à cffottawa@gmail.com, par chèque à l'ordre de la CFFO, ou en personne lors d'une activité.": "By Interac e-Transfer to cffottawa@gmail.com, by cheque payable to the CFFO, or in person at an activity.", "Bienvenue dans la famille!": "Welcome to the family!", "Vous recevez nos nouvelles et pouvez participer à toutes nos activités.": "You'll receive our news and can join all our activities.", "Reçu fiscal disponible : nous sommes un organisme de bienfaisance enregistré.": "Tax receipts available: we are a registered charity.", "Donner via CanadaHelps →": "Give through CanadaHelps →", "Devenir bénévole": "Volunteer", "Un peu de temps pour l'administration ou les activités? Écrivez-nous!": "Have a little time for admin work or activities? Write to us!", "Offrir mon aide →": "Offer my help →", "L'union fait la force!": "Strength in unity!", "Coalition des familles francophones d'Ottawa de personnes avec déficience intellectuelle ou handicap de développement.": "Coalition of French-speaking families in Ottawa of people with an intellectual or developmental disability.", "Explorer": "Explore", "Comités et projets": "Committees and projects", "Galerie photos et vidéos": "Photo and video gallery", "Participer": "Get involved", "Devenir partenaire": "Become a partner", "Bénévolat": "Volunteering", "Infolettres": "Newsletters", "Nous joindre": "Contact us", "Orléans (Ontario) K4A 2N7": "Orléans, Ontario K4A 2N7", "© 2026 CFFO · Organisme de bienfaisance n° 84088 5438 RR 0001": "© 2026 CFFO · Charitable registration no. 84088 5438 RR 0001", "Accessibilité": "Accessibility", "Confidentialité": "Privacy", "English": "Français", "Maquette — prototype": "Mockup — prototype", "Logo CFFO": "CFFO logo", "Écrivez-nous": "Write to us", "Nous vous répondrons dans les meilleurs délais.": "We'll get back to you as soon as possible.", "Fermer": "Close", "Votre nom": "Your name", "Veuillez indiquer votre nom.": "Please enter your name.", "Votre courriel": "Your email", "Veuillez indiquer un courriel valide.": "Please enter a valid email.", "Téléphone": "Phone", "(facultatif)": "(optional)", "Sujet": "Subject", "Renseignements généraux": "General information", "Activités et inscriptions": "Activities and registration", "Dons et reçus fiscaux": "Donations and tax receipts", "Partenariat": "Partnership", "Votre message": "Your message", "Veuillez écrire votre message.": "Please write your message.", "Envoyer le message": "Send message", "Maquette : le formulaire n'envoie pas encore de message.": "Mockup: this form doesn't send messages yet.", "Merci, votre message est envoyé!": "Thank you, your message has been sent!", "Nous vous répondrons bientôt.": "We'll reply soon.", "Merci! Choisissez la façon qui vous convient.": "Thank you! Choose the option that suits you.", "Virement Interac": "Interac e-Transfer", "Dans votre application bancaire, choisissez « Virement Interac ».": "In your banking app, choose “Interac e-Transfer”.", "Envoyez votre don à l'adresse ci-dessous.": "Send your donation to the address below.", "Dans le message, indiquez votre nom et votre adresse postale pour recevoir votre reçu fiscal.": "In the message, include your name and mailing address to receive your tax receipt.", "Copier": "Copy", "Copié ✓": "Copied ✓", "ou": "or", "En ligne avec CanadaHelps": "Online with CanadaHelps", "✓ Carte de crédit, PayPal ou autres modes de paiement": "✓ Credit card, PayPal or other payment methods", "✓ Don unique ou mensuel": "✓ One-time or monthly gift", "✓ Reçu fiscal envoyé automatiquement par courriel": "✓ Tax receipt emailed automatically", "Donner sur CanadaHelps ↗": "Give on CanadaHelps ↗", "Suivez-nous": "Follow us", "Spécial automne": "Fall special", "Retour sur les activités de l'automne, sorties à venir et nouvelles du projet logement.": "A look back at fall activities, upcoming outings and housing project news.", "Novembre": "November", "La rentrée à la CFFO": "Back to the CFFO", "Le calendrier des activités de l'année et les inscriptions.": "This year's activity calendar and registration.", "Octobre": "October", "Bilan de l'été": "Summer wrap-up", "Les sorties du samedi, la danse et l'assemblée générale annuelle.": "Saturday outings, dance and the annual general meeting.", "Septembre": "September", "Juillet 2026": "July 2026", "Juin 2026": "June 2026", "Avril 2026": "April 2026", "Mars 2026": "March 2026", "Janvier 2026": "January 2026", "8 infolettres": "8 newsletters", "Décembre 2025": "December 2025", "Novembre 2025": "November 2025", "Octobre 2025": "October 2025", "Septembre 2025": "September 2025", "Août 2025": "August 2025", "Juillet 2025": "July 2025", "Juin 2025": "June 2025", "Mai 2025": "May 2025", "Avril 2025": "April 2025", "Mars 2025": "March 2025", "Février 2025": "February 2025", "Janvier 2025": "January 2025", "12 infolettres": "12 newsletters", "Décembre 2024": "December 2024", "Novembre 2024": "November 2024", "Octobre 2024": "October 2024", "Septembre 2024": "September 2024", "Août 2024": "August 2024", "Juillet 2024": "July 2024", "Juin 2024": "June 2024", "Mai 2024": "May 2024", "Avril 2024": "April 2024", "Mars 2024": "March 2024", "Février 2024": "February 2024", "Janvier 2024": "January 2024", "Nos trois dernières infolettres": "Our three latest newsletters", "Chaque mois, des nouvelles de la Coalition, des activités et des projets.": "Every month: news about the Coalition, its activities and projects.", "Recevoir l'infolettre par courriel": "Get the newsletter by email", "Nouveau": "New", "Archives des infolettres": "Newsletter archive", "Toutes les infolettres précédentes, classées par année.": "All previous newsletters, sorted by year.", "Rapports annuels :": "Annual reports:", "Rapport de la présidente 2025": "2025 President's report", "© 2026 CFFO · Organisme de bienfaisance enregistré n°": "© 2026 CFFO · Registered charity no.", "Vérifier dans la liste officielle de l'Agence du revenu du Canada": "Verify in the Canada Revenue Agency's official list"};
   Object.assign(EN,{
     "L'union fait":"Strength","la force.":"in unity.",
     "Organisme de bienfaisance":"Registered charity","Enregistré depuis 2013":"Since 2013",
@@ -1016,7 +1077,7 @@
     "Les activités du printemps, les inscriptions et les nouvelles du projet logement.":"Spring activities, registration and housing project news.",
     "Les sorties du dimanche, la danse et l'assemblée générale annuelle.":"Sunday outings, dance and the annual general meeting.",
     "1 infolettre":"1 newsletter","4 infolettres":"4 newsletters",
-    "Par virement Interac à paiements@cffo-ottawa.org, avec le code reçu après le formulaire.":"By Interac e-Transfer to paiements@cffo-ottawa.org, with the code you get after the form.",
+    "Par virement Interac à cffottawa@gmail.com, avec le code reçu après le formulaire.":"By Interac e-Transfer to cffottawa@gmail.com, with the code you get after the form.",
     "Recevez votre reçu":"Get your receipt",
     "Dès que votre paiement est confirmé, votre reçu PDF vous est envoyé par courriel. Bienvenue dans la famille!":"As soon as your payment is confirmed, your PDF receipt is emailed to you. Welcome to the family!",
     "Adhérer ou renouveler":"Join or renew",
@@ -1030,7 +1091,7 @@
     "Maquette : rien n'est envoyé. Les inscriptions s'ajoutent à l'espace gestion (démo).":"Mockup: nothing is sent. Registrations are added to the admin area (demo).",
     "Inscription reçue!":"Registration received!","Votre code :":"Your code:",
     "Pour confirmer votre place, payez":"To confirm your spot, pay",
-    "Envoyez le montant à paiements@cffo-ottawa.org.":"Send the amount to paiements@cffo-ottawa.org.",
+    "Envoyez le montant à cffottawa@gmail.com.":"Send the amount to cffottawa@gmail.com.",
     "Dans le message du virement, écrivez votre code.":"In the transfer message, write your code.",
     "Cette activité est gratuite : aucun paiement n'est requis.":"This activity is free: no payment needed.",
     "Votre reçu PDF vous sera envoyé par courriel dès que votre paiement sera confirmé.":"Your PDF receipt will be emailed to you as soon as your payment is confirmed.",
@@ -1054,6 +1115,60 @@
     "N° de reçu":"Receipt no.","Date du paiement":"Payment date","Reçu de":"Received from","Mode de paiement":"Payment method","Aucun (gratuit)":"None (free)","Référence":"Reference",
     "Ce reçu confirme votre paiement. Il ne s'agit pas d'un reçu officiel de don aux fins de l'impôt. Merci de votre soutien!":"This receipt confirms your payment. It is not an official donation receipt for tax purposes. Thank you for your support!",
     "Enregistrer en PDF":"Save as PDF",
+    "Mot de la présidente (vidéo) ↗":"Message from the president (video) ↗",
+    "Lire le guide d'accompagnement (PDF)":"Read the support guide (PDF, French)",
+    "Rapport des leçons apprises":"Lessons learned report",
+    "Production SOMA : la CFFO dans le domaine de l'innovation":"SOMA production: the CFFO and innovation",
+    "Club de sorties dans la communauté, 2023":"Community outings club, 2023",
+    "Fête champêtre, juin 2023":"Country party, June 2023",
+    "Fête de Noël, décembre 2022":"Christmas party, December 2022",
+    "Mot de la présidente, 2017":"Message from the president, 2017",
+    "Autres vidéos":"More videos",
+    "7 vidéos":"7 videos",
+    "Dîner spaghetti champêtre au RAFO, juin 2023":"Spaghetti lunch at RAFO, June 2023",
+    "Dîner spaghetti champêtre au RAFO, août 2022":"Spaghetti lunch at RAFO, August 2022",
+    "Un documentaire sur Eric Breen":"A documentary about Eric Breen",
+    "Vidéo sur Vimeo":"Video on Vimeo",
+    "Septembre 2025":"September 2025",
+    "Avril 2025":"April 2025",
+    "Septembre 2024":"September 2024",
+    "Mars 2024":"March 2024",
+    "Janvier 2024":"January 2024",
+    "Rapport de la présidente 2024":"2024 President's report",
+    "Ressources et liens utiles":"Resources and useful links",
+    "Inscriptions, loisirs adaptés et services de soutien dans la région d'Ottawa.":"Registration, adapted recreation and support services in the Ottawa area.",
+    "Liens pertinents pour inscriptions (PDF)":"Useful registration links (PDF)",
+    "MIFO : cours et inscriptions (Danse Karumba)":"MIFO: classes and registration (Karumba dance)",
+    "Loisirs, sports et camps":"Recreation, sports and camps",
+    "Services et soutien":"Services and support",
+    "Conseil du sport d'Ottawa":"Sport Ottawa",
+    "Olympiques spéciaux d'Ottawa":"Special Olympics Ottawa",
+    "Canadian Association for Disabled Skiing (Capitale nationale)":"Canadian Association for Disabled Skiing (National Capital)",
+    "Rideau Canoe Club – Olympiques spéciaux":"Rideau Canoe Club – Special Olympics",
+    "SOPDI de la région de l'Est":"DSO Eastern Region (SOPDI)",
+    "Service Coordination Soutien (SCS)":"Service Coordination Support (SCS)",
+    "Comités et projets":"Committees and projects",
+    "Nos petits comités réalisent de grandes choses":"Our small committees achieve great things",
+    "Chaque activité est coordonnée par des membres bénévoles de la CFFO.":"Every activity is coordinated by CFFO volunteer members.",
+    "Participer à un comité":"Join a committee",
+    "Conseil d'administration":"Board of directors",
+    "Gère toutes les initiatives de la CFFO, en collaboration avec ses comités et ses membres bénévoles.":"Oversees all CFFO initiatives, with its committees and volunteer members.",
+    "Comité des activités sociales":"Social activities committee",
+    "Organise les activités pour tous : souper et danse du temps des fêtes, fête estivale, activités sportives et levées de fonds.":"Organizes activities for everyone: holiday dinner and dance, summer party, sports and fundraising.",
+    "Comité Éducation":"Education committee",
+    "Siège au comité consultatif du programme Intégration communautaire par l'éducation coopérative de La Cité.":"Sits on the advisory committee of La Cité's Community Integration through Co-operative Education program.",
+    "JeFFO":"JeFFO",
+    "Jeunesse Franco Fun d'Ottawa : une soirée sociale par mois pour les jeunes neurodivergents de 12 à 21 ans, dans un cadre sans jugement.":"Jeunesse Franco Fun d'Ottawa: a monthly social evening for neurodivergent youth aged 12 to 21, in a judgment-free setting.",
+    "Formulaires à imprimer (PDF) :":"Printable forms (PDF):",
+    "Adhésion (français)":"Membership (French)",
+    "Partenaires (français)":"Partners (French)",
+    "Liens utiles":"Useful links",
+    "Notre site est conçu pour être facile à lire et à utiliser par tous : police très lisible, gros boutons, navigation au clavier, textes en français et en anglais.":"Our site is designed to be easy to read and use for everyone: highly legible font, large buttons, keyboard navigation, French and English text.",
+    "En haut de chaque page, vous pouvez agrandir ou réduire le texte (A− / A+) et activer le contraste élevé.":"At the top of each page, you can enlarge or reduce the text (A− / A+) and turn on high contrast.",
+    "Un problème d'accès? Écrivez-nous à cffottawa@gmail.com : nous corrigerons rapidement.":"An accessibility problem? Write to us at cffottawa@gmail.com and we'll fix it quickly.",
+    "Les renseignements que vous nous donnez dans nos formulaires (nom, courriel, téléphone, adresse) servent uniquement à gérer votre adhésion, vos inscriptions et à vous répondre.":"The information you give us in our forms (name, email, phone, address) is used only to manage your membership and registrations and to reply to you.",
+    "Ils sont conservés de façon privée dans le compte Google de la CFFO, accessible seulement aux bénévoles responsables. Ils ne sont jamais vendus ni partagés.":"It is kept privately in the CFFO's Google account, accessible only to the volunteers in charge. It is never sold or shared.",
+    "Pour consulter, corriger ou supprimer vos renseignements, écrivez-nous à cffottawa@gmail.com.":"To view, correct or delete your information, write to us at cffottawa@gmail.com.",
     "CFFO — Coalition des familles francophones d'Ottawa":"CFFO — Coalition of Francophone Families of Ottawa",
     "Vos renseignements servent uniquement à vous répondre. Ils ne sont jamais partagés.":"Your information is only used to reply to you. It is never shared.",
     "Les dates peuvent changer : suivez nos infolettres et notre page Facebook.":"Dates may change: follow our newsletters and our Facebook page.",
