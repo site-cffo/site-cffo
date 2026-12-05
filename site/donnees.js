@@ -70,9 +70,5 @@ const INFOLETTRES = [
   { mois: "2025-11", fr: "1W4C3SXPNqgwpAPS1L7JpALP2WT7oF52u" },
   { mois: "2025-09", fr: "1u3TRH6Ko75x-kiLVNvdeNGys-q8zgMyo" },
   { mois: "2025-04", fr: "1WHtvHQ2nnmOTz0Qlbx7Awr6eh3vnvb7e" },
-  { mois: "2025-02", fr: "1FEX2aL48DZvhSGdoJhp0ODS7aLvym3qb" },
-  { mois: "2024-09", fr: "1n5HcO-VwPRM2XehGTlvUzhlCIN4FU3TA" },
-  { mois: "2024-05", fr: "1PaG0g5f8h9dQXO-LVeIyXEM-dZe2rp2x" },
-  { mois: "2024-03", fr: "1ixSwjHx6bhlnOYc0WwYK0J8iz-5G1ARJ" },
-  { mois: "2024-01", fr: "1FD3alD3yq55_s0Q5vi97z-D9SCpicd9n" }
+  { mois: "2025-02", fr: "1FEX2aL48DZvhSGdoJhp0ODS7aLvym3qb" }
 ];
