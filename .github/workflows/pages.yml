@@ -1,5 +1,6 @@
 # Publie automatiquement le dossier « site » sur GitHub Pages
 # à chaque envoi (push) sur la branche main.
+# (Source Pages : « GitHub Actions » dans Settings → Pages)
 name: Publier le site
 
 on:
