@@ -379,8 +379,8 @@
 
   /* Infolettres : couvertures, archives visuelles, liseuse */
   .carte-info{padding:1.2rem 1.2rem 1.4rem}
-  .couverture{display:block;width:100%;aspect-ratio:4/3;border:1px solid var(--ligne);padding:0;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 6px 18px -10px rgba(29,38,32,.45);position:relative;margin-bottom:.4rem}
-  .couverture img{width:100%;height:100%;object-fit:cover;object-position:top center;background:#fff;display:block;transition:transform .3s}
+  .couverture{display:block;width:100%;aspect-ratio:4/5;border:1px solid var(--ligne);padding:0;border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:0 6px 18px -10px rgba(29,38,32,.45);position:relative;margin-bottom:.4rem}
+  .couverture img{width:100%;height:100%;object-fit:contain;object-position:center;background:#fff;padding:6px;display:block;transition:transform .3s}
   .couverture:hover img{transform:scale(1.03)}
   .couverture::after{content:"Lire";position:absolute;right:.7rem;bottom:.7rem;background:var(--vert);color:#fff;font-weight:700;font-size:.8rem;padding:.3rem .75rem;border-radius:999px;opacity:0;transition:opacity .2s}
   .couverture:hover::after,.couverture:focus-visible::after{opacity:1}
@@ -1279,7 +1279,7 @@
   document.querySelector('.bascule-langue').addEventListener('click',e=>{e.preventDefault();langue(courante==='fr'?'en':'fr')});
   try{if(localStorage.getItem('cffo-langue')==='en')langue('en')}catch(e){}
 </script>
-<script src="donnees.js"></script>
+<script src="donnees.js?v=20261205b"></script>
 <script>
   // ===== Activités, inscriptions et adhésions =====
   const T=s=>(courante==='en'&&EN[s])||s;
