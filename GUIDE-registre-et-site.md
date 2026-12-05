@@ -52,7 +52,7 @@ Rechargez la feuille : un menu **CFFO** apparaît en haut (à droite de « Aide 
 1. Ouvrez **CFFO – Registre**.
 2. Cliquez sur la **ligne** de la personne (son code est dans le message du virement).
 3. Menu **CFFO → ✔ Confirmer le paiement** → **Oui**.
-4. C'est tout : le statut passe à **Payé**, un **numéro de reçu** est attribué, le **reçu PDF** part par courriel et une copie est rangée dans Google Drive (dossier **CFFO – Reçus**).
+4. C'est tout : le statut passe à **Payé**, un **numéro de reçu** est attribué et le **reçu PDF** part par courriel (il peut être renvoyé au besoin : **CFFO → Renvoyer le reçu**).
 
 **Rapport des membres :**
 - **CFFO → 📊 Mettre à jour le rapport des membres** : l'onglet « Rapport des membres » montre :

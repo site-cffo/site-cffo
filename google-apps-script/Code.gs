@@ -8,7 +8,7 @@
  *   2. Les inscrit dans la feuille et envoie une confirmation par courriel
  *      avec les instructions de paiement Interac.
  *   3. Menu « CFFO » : confirmer un paiement → reçu PDF envoyé
- *      automatiquement (et archivé dans Google Drive).
+ *      automatiquement (le numéro de reçu reste noté dans la feuille).
  *   4. Rapport des membres : membres actifs, en attente, à relancer,
  *      inscriptions par activité, montants reçus. Envoi par courriel
  *      sur demande ou chaque mois.
@@ -43,8 +43,8 @@ const CONFIG = {
     marche:        { nom: 'Marche automnale',                 prix: 0  }
   },
 
-  // Dossier Google Drive où les reçus PDF sont archivés
-  DOSSIER_RECUS: 'CFFO – Reçus'
+  // (Pas d'accès à Google Drive : permissions minimales. Un reçu peut
+  //  toujours être renvoyé avec le menu CFFO → Renvoyer le reçu.)
 };
 
 // ---------------------------------------------------------------------
@@ -94,7 +94,6 @@ function installer() {
   if (!ss.getSheetByName(FEUILLES.RAP.nom)) ss.insertSheet(FEUILLES.RAP.nom);
   const feuille1 = ss.getSheetByName('Feuille 1') || ss.getSheetByName('Sheet1');
   if (feuille1 && ss.getSheets().length > 1 && feuille1.getLastRow() === 0) ss.deleteSheet(feuille1);
-  dossierRecus_();
   SpreadsheetApp.getActive().toast('Les feuilles sont prêtes.', 'CFFO', 5);
 }
 
@@ -141,7 +140,7 @@ function doPost(e) {
     } else if (d.type === 'contact') {
       if (!courrielValide_(d.courriel) || !txt_(d.message)) return ok_();
       feuille_(FEUILLES.MSG).appendRow([maintenant, txt_(d.nom), txt_(d.courriel), txt_(d.tel), txt_(d.sujet), txt_(d.message, 3000)]);
-      GmailApp.sendEmail(CONFIG.ADMIN_COURRIEL, 'Site Web — ' + (txt_(d.sujet) || 'Message'),
+      MailApp.sendEmail(CONFIG.ADMIN_COURRIEL, 'Site Web — ' + (txt_(d.sujet) || 'Message'),
         'De : ' + txt_(d.nom) + ' <' + txt_(d.courriel) + '>\nTéléphone : ' + (txt_(d.tel) || '—') + '\n\n' + txt_(d.message, 3000),
         { name: CONFIG.NOM_EXPEDITEUR, replyTo: txt_(d.courriel) });
     }
@@ -203,9 +202,8 @@ function traiterLigne_(renvoi) {
     reference: val('Code')
   };
   const pdf = creerRecuPdf_(recu);
-  try { dossierRecus_().createFile(pdf.copyBlob()); } catch (e) { console.warn('Archive Drive impossible : ' + e); }
 
-  GmailApp.sendEmail(recu.courriel, 'Votre reçu de la CFFO — ' + recu.numero,
+  MailApp.sendEmail(recu.courriel, 'Votre reçu de la CFFO — ' + recu.numero,
     'Bonjour ' + recu.nom + ',\n\nMerci! Nous avons bien reçu votre paiement de ' + recu.montant + ' $ (' + recu.objet + ').\n' +
     'Votre reçu est joint à ce courriel.\n\nL\'union fait la force!\nLa CFFO\n\n— — —\n' +
     'Hello ' + recu.nom + ', thank you! We received your payment of $' + recu.montant + '. Your receipt is attached.',
@@ -356,7 +354,7 @@ function envoyerRapport() {
     li('Reçu — adhésions', r.totalAdh + ' $') +
     li('Reçu — activités', r.totalIns + ' $') +
     '</table><p><a href="' + url + '">Ouvrir le registre (onglet « Rapport des membres »)</a></p></div>';
-  GmailApp.sendEmail(CONFIG.ADMIN_COURRIEL, 'Rapport des membres CFFO — ' + r.annee, 'Ouvrir le registre : ' + url,
+  MailApp.sendEmail(CONFIG.ADMIN_COURRIEL, 'Rapport des membres CFFO — ' + r.annee, 'Ouvrir le registre : ' + url,
     { name: CONFIG.NOM_EXPEDITEUR, htmlBody: html });
   SpreadsheetApp.getActive().toast('Rapport envoyé à ' + CONFIG.ADMIN_COURRIEL, 'CFFO', 5);
 }
@@ -398,11 +396,11 @@ function t_(langue, cle) { return TEXTES[langue][cle]; }
 
 function courrielConfirmation_(langue, courriel, nom, code, objet, montant) {
   const T = TEXTES[langue];
-  GmailApp.sendEmail(courriel, T.sujet(code), T.corps(nom, code, objet, montant),
+  MailApp.sendEmail(courriel, T.sujet(code), T.corps(nom, code, objet, montant),
     { name: CONFIG.NOM_EXPEDITEUR, replyTo: CONFIG.ADMIN_COURRIEL });
 }
 function avisAdmin_(sujet, texte) {
-  GmailApp.sendEmail(CONFIG.ADMIN_COURRIEL, 'Site Web — ' + sujet,
+  MailApp.sendEmail(CONFIG.ADMIN_COURRIEL, 'Site Web — ' + sujet,
     texte + '\n\nOuvrir le registre : ' + SpreadsheetApp.getActive().getUrl(), { name: CONFIG.NOM_EXPEDITEUR });
 }
 
@@ -435,7 +433,3 @@ function codeValide_(c, prefixe) {
 }
 function estDate_(v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v)); }
 function esc_(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-function dossierRecus_() {
-  const it = DriveApp.getFoldersByName(CONFIG.DOSSIER_RECUS);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(CONFIG.DOSSIER_RECUS);
-}
