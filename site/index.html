@@ -377,6 +377,42 @@
   @media (max-width:980px){.partenaires-grille{grid-template-columns:1fr 1fr}}
   @media (max-width:420px){.partenaire{min-height:150px;padding:1.2rem .9rem .9rem}.partenaire img{height:64px}}
 
+  /* Infolettres : couvertures, archives visuelles, liseuse */
+  .carte-info{padding:1.2rem 1.2rem 1.4rem}
+  .couverture{display:block;width:100%;aspect-ratio:4/5;border:0;padding:0;border-radius:14px;overflow:hidden;background:var(--creme);cursor:pointer;box-shadow:0 6px 18px -10px rgba(29,38,32,.45);position:relative;margin-bottom:.4rem}
+  .couverture img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+  .couverture:hover img{transform:scale(1.03)}
+  .couverture::after{content:"Lire";position:absolute;right:.7rem;bottom:.7rem;background:var(--vert);color:#fff;font-weight:700;font-size:.8rem;padding:.3rem .75rem;border-radius:999px;opacity:0;transition:opacity .2s}
+  .couverture:hover::after,.couverture:focus-visible::after{opacity:1}
+  html[lang="en"] .couverture::after{content:"Read"}
+  .carte-info .nouveau{top:1.8rem;right:1.8rem;z-index:1}
+  .carte-info .tete-carte{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+  .langues{display:inline-flex;gap:.3rem}
+  .langues span{font-size:.7rem;font-weight:700;letter-spacing:.05em;border:1.5px solid var(--vert);color:var(--vert-fonce);border-radius:6px;padding:.05rem .4rem}
+  .carte-info button.lien{background:none;border:0;font:inherit;font-weight:700;color:var(--vert);cursor:pointer;padding:0;text-align:left}
+  .mini-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1rem;padding:.2rem .2rem 1.3rem}
+  .mini{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
+  .mini .couverture{aspect-ratio:3/4;margin-bottom:.45rem}
+  .mini b{display:block;font-size:.9rem}
+  .mini .langues{margin-top:.2rem}
+  dialog.lecteur{width:min(1000px,96vw);height:92vh;max-height:92vh;display:none;flex-direction:column;overflow:hidden}
+  dialog.lecteur[open]{display:flex}
+  .lecteur-barre{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.2rem;border-bottom:1px solid var(--ligne);flex-wrap:wrap}
+  .lecteur-barre h2{font-size:1.3rem}
+  .lecteur-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .btn.petit{padding:.45rem .9rem;font-size:.85rem}
+  .choix-lecteur{display:inline-flex;border:2px solid var(--ligne);border-radius:999px;overflow:hidden}
+  .choix-lecteur button{border:0;background:#fff;font:inherit;font-weight:700;font-size:.85rem;padding:.35rem .8rem;cursor:pointer}
+  .choix-lecteur button[aria-pressed="true"]{background:var(--vert);color:#fff}
+  .lecteur-corps{flex:1;background:#525659}
+  .lecteur-corps iframe{width:100%;height:100%;border:0;display:block}
+  @media (max-width:620px){
+    dialog.lecteur{width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;border-radius:0}
+    .lecteur-barre{padding:.7rem .9rem}
+    .lecteur-barre h2{font-size:1.1rem;flex:1 1 100%}
+    .mini-grille{grid-template-columns:repeat(2,1fr)}
+  }
+
   /* Contraste élevé */
   body.contraste{--creme:#fff;--menthe:#fff;--soleil-pale:#fff;--corail-pale:#fff;--ciel:#fff;--gris:#000;--ligne:#000;--vert:#145a1f;--vert-fonce:#0b3d14}
   body.contraste .pilier,body.contraste .carte,body.contraste .vedette{border:2px solid #000}
@@ -698,45 +734,14 @@
       </div>
       <a data-ouvre-contact href="#contact" class="btn btn-contour">Recevoir l'infolettre par courriel</a>
     </div>
-    <div class="cartes-info">
-      <article class="carte-info recente">
-        <div class="mois"><b>Novembre</b><span>2026</span></div><span class="nouveau">Nouveau</span>
-        <h3>Spécial automne</h3>
-        <p>Retour sur les activités de l'automne, sorties à venir et nouvelles du projet logement.</p>
-        <a href="https://drive.google.com/file/d/19GgqQvy2eiIx3aHwiZz-YL2kUvD3bBv7/view?usp=sharing" target="_blank" rel="noopener" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
-        <a href="https://drive.google.com/file/d/1HbRNkh0OAuqIhmAfOpgEVol0IoOPySP8/view?usp=sharing" target="_blank" rel="noopener" class="lien" lang="en">Newsletter (English) →</a>
-      </article>
-      <article class="carte-info">
-        <div class="mois"><b>Août</b><span>2026</span></div>
-        <h3>Bilan de l'été</h3>
-        <p>Les sorties du dimanche, la danse et l'assemblée générale annuelle.</p>
-        <a href="https://drive.google.com/file/d/14nLsQWB_VZEnitEFFoxyz24s4qGWXBrG/view?usp=sharing" target="_blank" rel="noopener" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
-      </article>
-      <article class="carte-info">
-        <div class="mois"><b>Mai</b><span>2026</span></div>
-        <h3>Le printemps à la CFFO</h3>
-        <p>Les activités du printemps, les inscriptions et les nouvelles du projet logement.</p>
-        <a href="https://drive.google.com/file/d/1xBNCUXQdezZBVVNpqQLnGmXqZnUiloFc/view?usp=sharing" target="_blank" rel="noopener" class="lien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Lire l'infolettre</a>
-      </article>
-    </div>
+    <div class="cartes-info" id="info-recentes"></div>
     <div class="archives">
       <div class="archives-tete">
         <h3>Archives des infolettres</h3>
-        <p>Toutes les infolettres précédentes, classées par année.</p>
+        <p>Toutes les infolettres précédentes, classées par année. Cliquez sur une couverture pour la lire.</p>
       </div>
-      <details class="annee" open>
-        <summary><span>2026</span><small>1 infolettre</small></summary>
-        <div class="puces"><a href="https://drive.google.com/file/d/1R283sMkSFWS91NVmpMaqh1tFYCjcHclC/view?usp=sharing" target="_blank" rel="noopener">Février 2026</a></div>
-      </details>
-      <details class="annee">
-        <summary><span>2025</span><small>4 infolettres</small></summary>
-        <div class="puces"><a href="https://drive.google.com/file/d/1W4C3SXPNqgwpAPS1L7JpALP2WT7oF52u/view?usp=sharing" target="_blank" rel="noopener">Novembre 2025</a><a href="https://drive.google.com/file/d/1u3TRH6Ko75x-kiLVNvdeNGys-q8zgMyo/view?usp=sharing" target="_blank" rel="noopener">Septembre 2025</a><a href="https://drive.google.com/file/d/1WHtvHQ2nnmOTz0Qlbx7Awr6eh3vnvb7e/view?usp=sharing" target="_blank" rel="noopener">Avril 2025</a><a href="https://drive.google.com/file/d/1FEX2aL48DZvhSGdoJhp0ODS7aLvym3qb/view?usp=sharing" target="_blank" rel="noopener">Février 2025</a></div>
-      </details>
-      <details class="annee">
-        <summary><span>2024</span><small>4 infolettres</small></summary>
-        <div class="puces"><a href="https://drive.google.com/file/d/1n5HcO-VwPRM2XehGTlvUzhlCIN4FU3TA/view?usp=sharing" target="_blank" rel="noopener">Septembre 2024</a><a href="https://drive.google.com/file/d/1PaG0g5f8h9dQXO-LVeIyXEM-dZe2rp2x/view?usp=sharing" target="_blank" rel="noopener">Mai 2024</a><a href="https://drive.google.com/file/d/1ixSwjHx6bhlnOYc0WwYK0J8iz-5G1ARJ/view?usp=sharing" target="_blank" rel="noopener">Mars 2024</a><a href="https://drive.google.com/file/d/1FD3alD3yq55_s0Q5vi97z-D9SCpicd9n/view?usp=sharing" target="_blank" rel="noopener">Janvier 2024</a></div>
-      </details>
-      <p class="rapports"><b>Rapports annuels :</b> <a href="https://drive.google.com/file/d/1yp-9wVckbvMA4LGH8Pr9_S532uLS4TL-/view?usp=sharing" target="_blank" rel="noopener">Rapport de la présidente 2026</a> · <a href="https://drive.google.com/file/d/1-C2DXKHzhnWDJnMDrq8Yal54I_I_Ggmk/view?usp=sharing" target="_blank" rel="noopener">Rapport de la présidente 2024</a></p>
+      <div id="info-archives"></div>
+      <p class="rapports"><b>Rapports annuels :</b> <a href="https://drive.google.com/file/d/1yp-9wVckbvMA4LGH8Pr9_S532uLS4TL-/view?usp=sharing" target="_blank" rel="noopener" data-lire-id="1yp-9wVckbvMA4LGH8Pr9_S532uLS4TL-" data-lire-titre="Rapport de la présidente 2026">Rapport de la présidente 2026</a> · <a href="https://drive.google.com/file/d/1-C2DXKHzhnWDJnMDrq8Yal54I_I_Ggmk/view?usp=sharing" target="_blank" rel="noopener" data-lire-id="1-C2DXKHzhnWDJnMDrq8Yal54I_I_Ggmk" data-lire-titre="Rapport de la présidente 2024">Rapport de la présidente 2024</a></p>
     </div>
     <div class="archives" id="liens-utiles">
       <div class="archives-tete">
@@ -941,6 +946,22 @@
     <p style="margin-top:.8rem">Ils sont conservés de façon privée dans le compte Google de la CFFO, accessible seulement aux bénévoles responsables. Ils ne sont jamais vendus ni partagés.</p>
     <p style="margin-top:.8rem">Pour consulter, corriger ou supprimer vos renseignements, écrivez-nous à cffottawa@gmail.com.</p>
   </div>
+</dialog>
+
+<!-- FENÊTRE : LISEUSE D'INFOLETTRE -->
+<dialog class="fenetre lecteur" id="fen-lecteur" aria-labelledby="titre-lecteur">
+  <div class="lecteur-barre">
+    <h2 id="titre-lecteur">—</h2>
+    <div class="lecteur-actions">
+      <span class="choix-lecteur" id="lecteur-langues" role="group" aria-label="Langue de l'infolettre" hidden>
+        <button type="button" data-lecteur-langue="fr" aria-pressed="true">FR</button><button type="button" data-lecteur-langue="en" aria-pressed="false" lang="en">EN</button>
+      </span>
+      <a class="btn btn-contour petit" id="lecteur-telecharger" href="#" target="_blank" rel="noopener">Télécharger</a>
+      <a class="btn btn-contour petit" id="lecteur-onglet" href="#" target="_blank" rel="noopener">Nouvel onglet ↗</a>
+      <button class="fermer" type="button" data-fermer aria-label="Fermer">×</button>
+    </div>
+  </div>
+  <div class="lecteur-corps"><iframe id="lecteur-cadre" title="Infolettre" allow="autoplay" loading="lazy"></iframe></div>
 </dialog>
 
 <!-- FENÊTRE : CALENDRIER COMPLET -->
@@ -1204,6 +1225,12 @@
     "Organisme de soutien aux aidants naturels de l'Ontario":"Ontario Caregiver Organization",
     "MIFO – Mouvement d'implication francophone d'Orléans":"MIFO – Mouvement d'implication francophone d'Orléans",
     "Association pour l'intégration sociale d'Ottawa (AISO)":"Association pour l'intégration sociale d'Ottawa (AISO)",
+    "Toutes les infolettres précédentes, classées par année. Cliquez sur une couverture pour la lire.":"All previous newsletters, sorted by year. Click a cover to read it.",
+    "Télécharger":"Download",
+    "Nouvel onglet ↗":"New tab ↗",
+    "Langue de l'infolettre":"Newsletter language",
+    "infolettre":"newsletter",
+    "infolettres":"newsletters",
     "CFFO — Coalition des familles francophones d'Ottawa":"CFFO — Coalition of Francophone Families of Ottawa",
     "Vos renseignements servent uniquement à vous répondre. Ils ne sont jamais partagés.":"Your information is only used to reply to you. It is never shared.",
     "Les dates peuvent changer : suivez nos infolettres et notre page Facebook.":"Dates may change: follow our newsletters and our Facebook page.",
@@ -1360,9 +1387,75 @@
     });
   });
 
+
+  // ===== Infolettres : couvertures, archives et liseuse =====
+  const LISTE_INFOS=(typeof INFOLETTRES!=='undefined')?INFOLETTRES:[];
+  const majuscule=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  const dateMois=ym=>{const [y,m]=ym.split('-').map(Number);return new Date(y,m-1,15)};
+  const moisAnnee=ym=>majuscule(dateMois(ym).toLocaleDateString(loc(),{month:'long',year:'numeric'}));
+  const moisSeul=ym=>majuscule(dateMois(ym).toLocaleDateString(loc(),{month:'long'}));
+  const couvertureURL=id=>'https://drive.google.com/thumbnail?id='+id+'&sz=w600';
+  function etiquettesLangues(i){const s=document.createElement('span');s.className='langues';
+    ['fr','en'].forEach(l=>{if(i[l]){const e=document.createElement('span');e.textContent=l.toUpperCase();s.append(e)}});return s}
+  function boutonCouverture(i,titre){const b=document.createElement('button');b.type='button';b.className='couverture';
+    b.setAttribute('aria-label',T("Lire l'infolettre")+' — '+titre);
+    const img=document.createElement('img');img.src=couvertureURL(i.fr||i.en);img.alt='';img.loading='lazy';b.append(img);
+    b.addEventListener('click',()=>ouvrirLecteur(i));return b}
+  function rendreInfolettres(){
+    const rec=$('info-recentes'),arch=$('info-archives');if(!rec||!arch)return;
+    rec.innerHTML='';arch.innerHTML='';
+    LISTE_INFOS.slice(0,3).forEach((i,n)=>{
+      const titre=moisAnnee(i.mois);
+      const a=document.createElement('article');a.className='carte-info'+(n===0?' recente':'');
+      a.append(boutonCouverture(i,titre));
+      if(n===0){const nv=document.createElement('span');nv.className='nouveau';nv.textContent=T("Nouveau");a.append(nv)}
+      const tete=document.createElement('div');tete.className='tete-carte';
+      const m=document.createElement('div');m.className='mois';m.innerHTML='<b></b><span></span>';
+      m.querySelector('b').textContent=moisSeul(i.mois);m.querySelector('span').textContent=i.mois.slice(0,4);
+      tete.append(m,etiquettesLangues(i));a.append(tete);
+      if(i.titre){const h=document.createElement('h3');h.textContent=T(i.titre);a.append(h)}
+      if(i.resume){const p=document.createElement('p');p.textContent=T(i.resume);a.append(p)}
+      const l=document.createElement('button');l.type='button';l.className='lien';l.textContent=T("Lire l'infolettre")+' →';
+      l.addEventListener('click',()=>ouvrirLecteur(i));a.append(l);
+      rec.append(a);
+    });
+    const parAnnee={};LISTE_INFOS.slice(3).forEach(i=>{(parAnnee[i.mois.slice(0,4)]=parAnnee[i.mois.slice(0,4)]||[]).push(i)});
+    Object.keys(parAnnee).sort().reverse().forEach((an,k)=>{
+      const liste=parAnnee[an],d=document.createElement('details');d.className='annee';if(k===0)d.open=true;
+      const sm=document.createElement('summary');sm.innerHTML='<span></span><small></small>';
+      sm.querySelector('span').textContent=an;sm.querySelector('small').textContent=liste.length+' '+T(liste.length>1?"infolettres":"infolettre");
+      const g=document.createElement('div');g.className='mini-grille';
+      liste.forEach(i=>{const titre=moisAnnee(i.mois);const c=document.createElement('div');c.className='mini';
+        c.append(boutonCouverture(i,titre));const b=document.createElement('b');b.textContent=moisSeul(i.mois);c.append(b,etiquettesLangues(i));g.append(c)});
+      d.append(sm,g);arch.append(d);
+    });
+  }
+  const fenLecteur=$('fen-lecteur'),cadre=$('lecteur-cadre');
+  let lectureCourante=null;
+  function afficherLecture(id,titre){
+    $('titre-lecteur').textContent=titre;cadre.title=titre;
+    cadre.src='https://drive.google.com/file/d/'+id+'/preview';
+    $('lecteur-telecharger').href='https://drive.google.com/uc?export=download&id='+id;
+    $('lecteur-onglet').href='https://drive.google.com/file/d/'+id+'/view';
+  }
+  function ouvrirLecteur(i,langue){
+    langue=langue||(courante==='en'&&i.en?'en':(i.fr?'fr':'en'));lectureCourante={i,langue};
+    const deux=!!(i.fr&&i.en);$('lecteur-langues').hidden=!deux;
+    document.querySelectorAll('[data-lecteur-langue]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lecteurLangue===langue));
+    afficherLecture(i[langue],T("Infolettre")+' — '+moisAnnee(i.mois));
+    if(!fenLecteur.open)ouvrirD(fenLecteur);
+  }
+  document.querySelectorAll('[data-lecteur-langue]').forEach(b=>b.addEventListener('click',()=>{if(lectureCourante)ouvrirLecteur(lectureCourante.i,b.dataset.lecteurLangue)}));
+  document.querySelectorAll('[data-lire-id]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lectureCourante=null;
+    $('lecteur-langues').hidden=true;afficherLecture(a.dataset.lireId,T(a.dataset.lireTitre));ouvrirD(fenLecteur)}));
+  fenLecteur.addEventListener('close',()=>{cadre.removeAttribute('src')});
+  rendreInfolettres();
+
   // Changement de langue : on redessine le contenu dynamique
   function surLangue(){
     rendreChoixActivites();
+    rendreInfolettres();
+    if(fenLecteur.open&&lectureCourante)ouvrirLecteur(lectureCourante.i,lectureCourante.langue);
     if($('fen-calendrier').open)rendreCalendrier();
     [formI,formA,document.getElementById('form-contact')].forEach(f=>{const p=f.querySelector('.erreur-envoi');if(p&&!p.hidden)montrerErreur(f,true)});
   }
