@@ -367,6 +367,16 @@
     body.impression-recu #fen-recu .fen-tete,body.impression-recu #fen-recu .boutons-ligne,body.impression-recu #fen-recu .note-demo{display:none}
   }
 
+  /* Partenaires */
+  .partenaires{padding-top:3.5rem}
+  .partenaires-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .partenaire{background:#fff;border:1px solid var(--ligne);border-radius:var(--rayon);padding:1.6rem 1.2rem 1.1rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;text-decoration:none;min-height:170px;transition:transform .2s,box-shadow .2s}
+  .partenaire:hover{transform:translateY(-3px);box-shadow:var(--ombre)}
+  .partenaire img{width:100%;max-width:210px;height:78px;object-fit:contain}
+  .partenaire span{font-size:.8rem;color:var(--gris);text-align:center;line-height:1.35}
+  @media (max-width:980px){.partenaires-grille{grid-template-columns:1fr 1fr}}
+  @media (max-width:420px){.partenaire{min-height:150px;padding:1.2rem .9rem .9rem}.partenaire img{height:64px}}
+
   /* Contraste élevé */
   body.contraste{--creme:#fff;--menthe:#fff;--soleil-pale:#fff;--corail-pale:#fff;--ciel:#fff;--gris:#000;--ligne:#000;--vert:#145a1f;--vert-fonce:#0b3d14}
   body.contraste .pilier,body.contraste .carte,body.contraste .vedette{border:2px solid #000}
@@ -780,7 +790,25 @@
         <div class="soleil-bg"><h3>Faire un don</h3><p>Reçu fiscal disponible : nous sommes un organisme de bienfaisance enregistré.</p><a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener">Donner via CanadaHelps →</a></div>
         <div class="corail-bg"><h3>Devenir bénévole</h3><p>Un peu de temps pour l'administration ou les activités? Écrivez-nous!</p><a data-ouvre-contact href="#contact">Offrir mon aide →</a></div>
       </div>
-      <p class="rapports" id="formulaires-pdf" style="margin-top:1.2rem"><b>Formulaires à imprimer (PDF) :</b> <a href="https://drive.google.com/file/d/1JQO7r-EjqJeqb9HPJUj5O9xd-ksYiyuy/view?usp=sharing" target="_blank" rel="noopener">Adhésion (français)</a> · <a href="https://drive.google.com/file/d/1ArRzLw7mTYkQ7siRa9t2LPyN9IcxpSoI/view?usp=sharing" target="_blank" rel="noopener" lang="en">Registration (English)</a> · <a href="https://drive.google.com/file/d/1DvdjXb-b27jQpKFoELKXVzLMAuLbNNR4/view?usp=sharing" target="_blank" rel="noopener">Partenaires (français)</a> · <a href="https://drive.google.com/file/d/12F0eSI4__09gq3ftXm3iVlU1sKmIB1U_/view?usp=sharing" target="_blank" rel="noopener" lang="en">Partners (English)</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- PARTENAIRES -->
+<section id="partenaires" class="partenaires" aria-labelledby="titre-partenaires">
+  <div class="wrap">
+    <div class="entete-section" style="justify-content:center;text-align:center">
+      <div>
+        <span class="eyebrow">Nos partenaires</span>
+        <h2 id="titre-partenaires">Merci à nos partenaires</h2>
+        <p style="margin-inline:auto">Leur soutien rend possibles nos activités et nos projets pour les familles.</p>
+      </div>
+    </div>
+    <div class="partenaires-grille">
+      <a class="partenaire" href="https://www.ocf-fco.ca/?lang=fr" target="_blank" rel="noopener"><img src="partenaires/fcfo.svg" alt="Fondation communautaire d'Ottawa" loading="lazy"><span>Fondation communautaire d'Ottawa</span></a>
+      <a class="partenaire" href="https://aidantsontario.ca/" target="_blank" rel="noopener"><img src="partenaires/oao.png" alt="Organisme de soutien aux aidants naturels de l'Ontario" loading="lazy"><span>Organisme de soutien aux aidants naturels de l'Ontario</span></a>
+      <a class="partenaire" href="https://mifo.ca/" target="_blank" rel="noopener"><img src="partenaires/mifo.svg" alt="MIFO – Mouvement d'implication francophone d'Orléans" loading="lazy"><span>MIFO – Mouvement d'implication francophone d'Orléans</span></a>
+      <a class="partenaire" href="https://www.aiso.org/" target="_blank" rel="noopener"><img src="partenaires/aiso.png" alt="Association pour l'intégration sociale d'Ottawa (AISO)" loading="lazy"><span>Association pour l'intégration sociale d'Ottawa (AISO)</span></a>
     </div>
   </div>
 </section>
@@ -810,7 +838,7 @@
       </div>
       <div>
         <h3>Participer</h3>
-        <ul><li><a href="#adhesion">Devenir membre</a></li><li><a href="#formulaires-pdf">Devenir partenaire</a></li><li><a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener">Faire un don</a></li><li><a data-ouvre-contact href="#contact">Bénévolat</a></li><li><a href="#nouvelles">Infolettres</a></li><li><a href="#liens-utiles">Liens utiles</a></li></ul>
+        <ul><li><a href="#adhesion">Devenir membre</a></li><li><a href="#partenaires">Nos partenaires</a></li><li><a data-ouvre-don href="https://www.canadahelps.org/en/dn/143798" target="_blank" rel="noopener">Faire un don</a></li><li><a data-ouvre-contact href="#contact">Bénévolat</a></li><li><a href="#nouvelles">Infolettres</a></li><li><a href="#liens-utiles">Liens utiles</a></li></ul>
       </div>
       <div>
         <h3>Nous joindre</h3>
@@ -1169,6 +1197,13 @@
     "Les renseignements que vous nous donnez dans nos formulaires (nom, courriel, téléphone, adresse) servent uniquement à gérer votre adhésion, vos inscriptions et à vous répondre.":"The information you give us in our forms (name, email, phone, address) is used only to manage your membership and registrations and to reply to you.",
     "Ils sont conservés de façon privée dans le compte Google de la CFFO, accessible seulement aux bénévoles responsables. Ils ne sont jamais vendus ni partagés.":"It is kept privately in the CFFO's Google account, accessible only to the volunteers in charge. It is never sold or shared.",
     "Pour consulter, corriger ou supprimer vos renseignements, écrivez-nous à cffottawa@gmail.com.":"To view, correct or delete your information, write to us at cffottawa@gmail.com.",
+    "Nos partenaires":"Our partners",
+    "Merci à nos partenaires":"Thank you to our partners",
+    "Leur soutien rend possibles nos activités et nos projets pour les familles.":"Their support makes our activities and projects for families possible.",
+    "Fondation communautaire d'Ottawa":"Ottawa Community Foundation",
+    "Organisme de soutien aux aidants naturels de l'Ontario":"Ontario Caregiver Organization",
+    "MIFO – Mouvement d'implication francophone d'Orléans":"MIFO – Mouvement d'implication francophone d'Orléans",
+    "Association pour l'intégration sociale d'Ottawa (AISO)":"Association pour l'intégration sociale d'Ottawa (AISO)",
     "CFFO — Coalition des familles francophones d'Ottawa":"CFFO — Coalition of Francophone Families of Ottawa",
     "Vos renseignements servent uniquement à vous répondre. Ils ne sont jamais partagés.":"Your information is only used to reply to you. It is never shared.",
     "Les dates peuvent changer : suivez nos infolettres et notre page Facebook.":"Dates may change: follow our newsletters and our Facebook page.",
