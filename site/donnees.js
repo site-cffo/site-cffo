@@ -9,7 +9,7 @@ window.CFFO = {
   // Adresse de l'application Web Google Apps Script (le « registre »).
   // À coller ici une fois le registre installé (voir le guide).
   // Tant que c'est vide, les formulaires affichent un message d'erreur poli.
-  urlRegistre: "",
+  urlRegistre: "https://script.google.com/macros/s/AKfycbxo42G8z6-i52ajGkkdOSVkucMc5Lu18uaNqLZazmZdeZ4XmI-lHE1PYfN3A8lVn5hxhw/exec",
 
   // Courriel de secours affiché si un envoi échoue.
   courrielSecours: "cffottawa@gmail.com"
